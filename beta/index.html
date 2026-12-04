@@ -13,7 +13,7 @@
 <meta name="theme-color" content="#F3FBF6">
 <link rel="icon" href="picto/papillon-menthe.webp">
 <link rel="apple-touch-icon" href="apercu-partage.png">
-<link rel="stylesheet" href="these.css?v=2">
+<link rel="stylesheet" href="these.css?v=4">
 <script>(function(){try{var p=localStorage.getItem("th-pal"),m=localStorage.getItem("th-mode");if(!m)m=matchMedia("(prefers-color-scheme: dark)").matches?"sombre":"clair";if(p)document.documentElement.dataset.pal=p;document.documentElement.dataset.mode=m}catch(e){}})()</script>
 <link rel="stylesheet" href="beta.css?v=1">
 </head>
@@ -35,14 +35,23 @@
     <div class="ch-res" id="ch-res"></div>
   </div>
 </div>
-<div class="visio" id="visio" hidden>
-  <div class="v-haut"><div class="v-titre"><small id="v-meta"></small><b id="v-t"></b></div>
-    <div class="v-btns"><button id="v-prec" aria-label="Document précédent">←</button><button id="v-suiv" aria-label="Document suivant">→</button><a id="v-tel" class="btn petit" download>Télécharger</a><a id="v-ong" class="btn petit fant" target="_blank" rel="noopener">Ouvrir à part</a><button id="v-x" class="x" aria-label="Fermer">✕</button></div></div>
-  <iframe id="v-f" title="Document"></iframe>
+<div id="visio" role="dialog" aria-modal="true" aria-label="Le document en grand" hidden>
+  <div class="voile"></div>
+  <div class="fenetre">
+    <div class="haut"><div class="titre"><b id="v-t"></b><small id="v-meta"></small></div>
+      <div class="zoom"><button class="ajuste" data-fit="largeur" title="Le document prend toute la largeur"><svg viewBox="0 0 24 24"><path d="M3 12h18M7 8l-4 4 4 4M17 8l4 4-4 4"/></svg><span class="l">Ajuster à la largeur</span><span class="c">Largeur</span></button><button class="ajuste" data-fit="hauteur" title="La page tient entière dans la hauteur"><svg viewBox="0 0 24 24"><path d="M12 3v18M8 7l4-4 4 4M8 17l4 4 4-4"/></svg><span class="l">Ajuster à la hauteur</span><span class="c">Hauteur</span></button><button class="rd" data-z="-1" aria-label="Réduire">−</button><span class="zv">100 %</span><button class="rd" data-z="1" aria-label="Agrandir">+</button></div>
+      <a id="v-tel" class="rd" download title="Télécharger le PDF" aria-label="Télécharger le PDF"><svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></a>
+      <button class="rd plein-ecran" aria-label="Plein écran" title="Plein écran"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+      <button class="rd x" id="v-x" aria-label="Fermer"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <div class="miniatures"></div>
+    <div class="scene"><img alt=""><div class="film"></div></div>
+    <button class="rd fl g" aria-label="Page précédente"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>
+    <button class="rd fl d" aria-label="Page suivante"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>
+  </div>
 </div>
 <footer class="pied"><div><b>L'IA, miroir de l'incommunication</b><span>Espace de travail de la thèse CIFRE de Guilhem Mesnier · documents partagés avec M. Éric Dacheux, Laboratoire Communication et Sociétés, Université Clermont Auvergne. Ne pas diffuser.</span><span id="fait"></span></div><nav><a href="#/collections">Collections</a><a href="#/tout">Documents</a><a href="#/agenda">Agenda</a><a href="#/projet">Le projet</a><a href="#/mentions">Mentions légales</a></nav></footer>
-<script src="donnees.js?v=2"></script>
-<script src="these.js?v=2"></script>
+<script src="donnees.js?v=4"></script>
+<script src="these.js?v=4"></script>
 <script src="beta.js?v=1"></script>
 </body>
 </html>

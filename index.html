@@ -75,8 +75,8 @@ h3.sec{font:900 .82rem var(--te);letter-spacing:.12em;text-transform:uppercase;c
 
   <h3 class="sec">Dans l'édition publique</h3>
   <div class="tuiles">
-    <a class="tuile" href="https://guilhem-mesnier.github.io/these-guilhem-mesnier/"><img class="pic" data-p="etoile" alt=""><b>Le site final</b><span>La dernière version seule, la v2.</span></a>
-    <a class="tuile" href="v2/"><img class="pic" data-p="document" alt=""><b>La dernière version ici</b><span>La v2, gardée telle quelle dans ce site.</span></a>
+    <a class="tuile" href="https://guilhem-mesnier.github.io/these-guilhem-mesnier/"><img class="pic" data-p="etoile" alt=""><b>Le site final</b><span>La dernière version seule, la v3.</span></a>
+    <a class="tuile" href="v3/"><img class="pic" data-p="document" alt=""><b>La dernière version ici</b><span>La v3, gardée telle quelle dans ce site.</span></a>
     <a class="tuile" href="barres.html"><img class="pic" data-p="engrenage" alt=""><b>Les barres</b><span>Les essais de barre de navigation, côte à côte.</span></a>
     <a class="tuile" href="beta/"><img class="pic" data-p="etincelles" alt=""><b>Le site bêta</b><span>Les prochaines fonctionnalités, à essayer avant de les garder.</span></a>
   </div>
@@ -86,7 +86,7 @@ h3.sec{font:900 .82rem var(--te);letter-spacing:.12em;text-transform:uppercase;c
   <p class="pied-hub">Pages de travail non référencées par les moteurs de recherche. Fabriqué depuis le Finder par l'atelier du site de la thèse.</p>
 </main>
 <script>
-const VERSIONS=[{"v": 2, "date": "4 décembre 2026", "titre": "Interface 2", "texte": "Barre flottante en verre refaite, carrousel des collections façon portfolio, affiches de collections, rangées qui défilent, recherche en bouton loupe, barre du bas sur téléphone, kit graphique des dossiers de presse et dessins détourés."}, {"v": 1, "date": "4 décembre 2026", "titre": "Première version", "texte": "Le premier site de travail de la thèse : collections, documents, agenda, projet."}],ED="public",R=document.documentElement;
+const VERSIONS=[{"v": 3, "date": "4 décembre 2026", "titre": "Interface 3, sur le modèle du portfolio", "texte": "Carrousel du portfolio à cartes voisines, six tuiles, collections et playlists avec une page chacune, visionneuse page par page (miniatures, ajuster, zoom, plein écran), page du projet en quinze parties, agenda complété avec le calendrier du laboratoire."}, {"v": 2, "date": "4 décembre 2026", "titre": "Interface 2", "texte": "Barre flottante en verre refaite, carrousel des collections façon portfolio, affiches de collections, rangées qui défilent, recherche en bouton loupe, barre du bas sur téléphone, kit graphique des dossiers de presse et dessins détourés."}, {"v": 1, "date": "4 décembre 2026", "titre": "Première version", "texte": "Le premier site de travail de la thèse : collections, documents, agenda, projet."}],ED="public",R=document.documentElement;
 document.getElementById("versions").innerHTML=VERSIONS.map((v,i)=>`<div class="ver${i?"":" derniere"}"><div class="num">v${v.v}</div><div><b>${v.titre}${i?"":" · la plus récente"}</b><small>${v.date}</small><p>${v.texte}</p></div><a href="v${v.v}/">Ouvrir la v${v.v}</a></div>`).join("");
 document.querySelectorAll(".porte").forEach(p=>{if(p.dataset.ed===ED)p.classList.add("ici")});
 function pics(){const m=R.dataset.pal==="mauve"?"-mauve":"";document.querySelectorAll(".pic").forEach(i=>i.src=`picto/${i.dataset.p}${R.dataset.mode==="sombre"&&!i.dataset.p.startsWith("papillon")?"-auto":""}${m}.webp`)}
