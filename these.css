@@ -533,3 +533,13 @@ html.fige,html.fige body{overflow:hidden}
 /* Barres plus opaques : le texte ne doit jamais se lire à travers */
 .barre,.barre.defile{background:color-mix(in srgb,var(--fond) 90%,transparent)}
 @media (max-width:760px){.onglets{background:color-mix(in srgb,var(--fond) 92%,transparent)!important}}
+/* 4 décembre 2026 au soir, demande de Guilhem : plus jamais de Condensed. Les titres passent en Standard Black ; tailles réduites car la Standard est plus large. */
+:root{--tc:"Police du site",system-ui,sans-serif}
+.diap h2{font-size:clamp(1.6rem,2.8vw,2.8rem);letter-spacing:-.01em}
+.tete h1,.tc-texte h1{font-size:clamp(1.7rem,3.6vw,2.8rem);letter-spacing:-.01em}
+.ouverture h1{font-size:clamp(2.2rem,5.6vw,4.8rem)}
+.tl b{font-size:clamp(.68rem,.92vw,.86rem)}
+.aff-gen b,.pl-txt b{font-size:1.05rem}
+#visio .titre b{font-size:1rem}
+@media (max-width:760px){.diap h2{font-size:1.6rem}}
+.tete-col .tc-affiche>.aff-gen{display:flex}
