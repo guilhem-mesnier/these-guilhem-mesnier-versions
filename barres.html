@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="fr" data-pal="menthe" data-mode="clair">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Les barres de navigation · site de la thèse · édition publique</title>
+<link rel="icon" href="picto/papillon-menthe.webp">
+<link rel="stylesheet" href="these.css">
+<script>(function(){try{var p=localStorage.getItem("th-pal"),m=localStorage.getItem("th-mode");if(p)document.documentElement.dataset.pal=p;if(m)document.documentElement.dataset.mode=m}catch(e){}})()</script>
+<style>
+.pg{width:min(1180px,calc(100% - 32px));margin:0 auto;padding:36px 0 80px}
+.pg h1{font:900 clamp(1.8rem,4vw,2.8rem)/1.05 var(--tc);text-transform:uppercase;margin:0}
+.pg .chapo{color:var(--doux);max-width:720px}
+.outils{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 30px}
+.outils button,.outils a{border:1px solid var(--bord);background:var(--carte);border-radius:999px;padding:8px 14px;font-weight:700;font-size:.85rem;text-decoration:none}
+.ess{margin-bottom:30px}
+.ess h2{display:flex;gap:10px;align-items:baseline;font:900 1.15rem var(--t);margin:0 0 4px}
+.ess h2 em{font:700 .7rem var(--te);letter-spacing:.1em;text-transform:uppercase;font-style:normal;background:var(--cit);color:#1d1d1d;padding:3px 9px;border-radius:999px}
+.ess p{margin:0 0 10px;color:var(--doux);font-size:.92rem}
+.ecran{position:relative;height:150px;border-radius:24px;overflow:hidden;border:1px solid var(--bord);background:linear-gradient(160deg,var(--fond2),var(--fond));padding:16px}
+.ecran .faux{position:absolute;left:24px;right:24px;bottom:18px;display:grid;grid-template-columns:repeat(4,1fr);gap:10px;opacity:.55}
+.ecran .faux i{height:46px;border-radius:12px;background:var(--carte);border:1px solid var(--bord)}
+.b{display:flex;align-items:center;gap:12px;font-size:.88rem}
+.b img{width:30px;height:30px;object-fit:contain}
+.b .lk{display:flex;gap:4px}
+.b .lk span{padding:7px 12px;border-radius:999px;color:var(--doux);font-weight:500}
+.b .lk span.on{color:var(--encre);background:color-mix(in srgb,var(--neon) 30%,transparent)}
+.b .nom{font-weight:900}
+.v1{border-radius:999px;background:var(--verre);backdrop-filter:blur(16px);border:1px solid var(--bord);padding:6px 12px;box-shadow:var(--ombre)}
+.v2{padding:4px 2px;border-bottom:1px solid var(--bord);border-radius:0}
+.v2 .lk span{padding:4px 8px}.v2 .lk span.on{background:none;box-shadow:inset 0 -2px 0 var(--acc)}
+.v3{border-radius:18px;background:var(--plein);color:var(--sur-plein);padding:8px 14px}.v3 .lk span{color:color-mix(in srgb,var(--sur-plein) 75%,transparent)}.v3 .lk span.on{background:var(--neon);color:#0E2E28}
+.v4{justify-content:center;border-radius:999px;background:var(--carte);border:1px solid var(--bord);padding:6px 12px}.v4 img{width:40px;height:40px}
+.v5{border-radius:999px;background:var(--carte);border:1px solid var(--bord);padding:6px 12px}.v5 .nom{background:var(--cit);color:#1d1d1d;padding:2px 8px;transform:rotate(-2deg);display:inline-block}
+.v6{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);border-radius:26px;background:var(--verre);backdrop-filter:blur(16px);border:1px solid var(--bord);padding:8px 14px;gap:18px;z-index:2}.v6 div{display:flex;flex-direction:column;align-items:center;font-size:.7rem;gap:2px;color:var(--doux)}.v6 div.on{color:var(--encre);font-weight:700}
+.v7{position:absolute;left:16px;top:14px;bottom:14px;flex-direction:column;justify-content:center;border-radius:22px;background:var(--carte);border:1px solid var(--bord);padding:10px 8px;gap:8px;z-index:2}.v7 img.on{background:color-mix(in srgb,var(--neon) 35%,transparent);border-radius:10px}
+.v8 .lk span{border-radius:0;padding:6px 10px;font:700 .72rem var(--te);letter-spacing:.08em;text-transform:uppercase}.v8 .lk span.on{background:none;color:var(--encre);box-shadow:inset 0 -3px 0 var(--cit)}
+.v9{position:relative;border-radius:999px;background:var(--plein);color:var(--sur-plein);padding:6px 14px 6px 74px;margin-left:30px}.v9 .rond{position:absolute;left:-26px;top:50%;transform:translateY(-50%);width:84px;height:84px;border-radius:50%;background:var(--plein);display:grid;place-items:center;box-shadow:0 0 0 6px var(--fond2)}.v9 .rond img{width:52px;height:52px}.v9 .lk span{color:color-mix(in srgb,var(--sur-plein) 75%,transparent)}.v9 .lk span.on{background:var(--neon);color:#0E2E28}
+.v10{border-radius:999px;padding:6px 12px;border:1px solid transparent;animation:remplit 4s ease-in-out infinite alternate}
+@keyframes remplit{0%,20%{background:transparent;border-color:transparent;box-shadow:none}80%,100%{background:var(--verre);border-color:var(--bord);box-shadow:var(--ombre)}}
+@media (max-width:760px){.b .lk span:nth-child(n+3){display:none}}
+</style>
+</head>
+<body>
+<main class="pg">
+  <h1>Les barres de navigation</h1>
+  <p class="chapo">Les essais de barre du haut pour le site de la thèse (édition publique), dans les couleurs de la charte. La v1 utilise l'essai 1. Changez de palette et de mode pour les voir toutes dans les quatre ambiances.</p>
+  <div class="outils"><button id="pal">Menthe ou mauve</button><button id="mode">Clair ou sombre</button><a href="./">← Toutes les versions</a><a href="beta/">Site bêta</a></div>
+  <div id="liste"></div>
+</main>
+<script>
+const R=document.documentElement;
+const LK=`<div class="lk"><span class="on">Accueil</span><span>Documents</span><span>Agenda</span><span>Le projet</span></div>`;
+const MQ=`<img class="pic" data-p="papillon-menthe" alt=""><span class="nom">Thèse CIFRE · Guilhem Mesnier</span>`;
+const E=[
+ ["L'actuelle","v1","Le verre sobre et arrondi de la v1, qui flotte au-dessus des pages.",`<div class="b v1">${MQ}${LK}</div>`],
+ ["La fine","v2","Une seule ligne, sans fond : la plus discrète, façon revue scientifique.",`<div class="b v2">${MQ}${LK}</div>`],
+ ["La pleine","v3","Le vert profond ou le violet nuit en aplat, la page active en néon.",`<div class="b v3">${MQ}${LK}</div>`],
+ ["Le papillon au centre","v4","Le papillon seul au milieu, les liens de part et d'autre.",`<div class="b v4"><div class="lk"><span class="on">Accueil</span><span>Documents</span></div><img class="pic" data-p="papillon-menthe" alt=""><div class="lk"><span>Agenda</span><span>Le projet</span></div></div>`],
+ ["Le surligneur","v5","Le nom posé sur le bandeau citron penché, comme dans les dossiers de presse.",`<div class="b v5">${MQ}${LK}</div>`],
+ ["La barre du bas","v6","Pour le téléphone : les pictogrammes en bas de l'écran, sous le pouce.",`<div class="b v6"><div class="on"><img class="pic" data-p="etoile" alt="">Accueil</div><div><img class="pic" data-p="document" alt="">Documents</div><div><img class="pic" data-p="horloge" alt="">Agenda</div><div><img class="pic" data-p="loupe" alt="">Chercher</div></div>`],
+ ["La colonne","v7","Une colonne de pictogrammes à gauche, pour les grands écrans.",`<div class="b v7"><img class="pic on" data-p="etoile" alt=""><img class="pic" data-p="document" alt=""><img class="pic" data-p="horloge" alt=""><img class="pic" data-p="loupe" alt=""></div>`],
+ ["Les onglets","v8","Des onglets en petites capitales, soulignés en citron.",`<div class="b v8">${MQ}${LK}</div>`],
+ ["Le rond fondu dans la barre","v9","Le papillon dans un grand rond qui déborde de la barre pleine.",`<div class="b v9"><span class="rond"><img class="pic" data-p="papillon-sombre" alt=""></span><span class="nom">Guilhem Mesnier</span>${LK}</div>`],
+ ["Celle qui se remplit","v10","Transparente en haut de page, elle prend son verre quand on descend (animée ici).",`<div class="b v10">${MQ}${LK}</div>`]];
+document.getElementById("liste").innerHTML=E.map((e,i)=>`<section class="ess"><h2><em>Essai ${i+1}</em>${e[0]}</h2><p>${e[2]}</p><div class="ecran">${e[3]}<div class="faux"><i></i><i></i><i></i><i></i></div></div></section>`).join("");
+function pics(){const m=R.dataset.pal==="mauve"?"-mauve":"";document.querySelectorAll(".pic").forEach(i=>i.src=`picto/${i.dataset.p}${R.dataset.mode==="sombre"&&!i.dataset.p.startsWith("papillon")?"-auto":""}${m}.webp`)}
+document.getElementById("pal").onclick=()=>{R.dataset.pal=R.dataset.pal==="mauve"?"menthe":"mauve";try{localStorage.setItem("th-pal",R.dataset.pal)}catch(e){}pics()};
+document.getElementById("mode").onclick=()=>{R.dataset.mode=R.dataset.mode==="sombre"?"clair":"sombre";try{localStorage.setItem("th-mode",R.dataset.mode)}catch(e){}pics()};
+pics();
+</script>
+</body>
+</html>

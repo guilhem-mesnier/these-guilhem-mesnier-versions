@@ -1,0 +1,18 @@
+/* Site bêta : les essais des prochaines fonctionnalités, par-dessus la dernière version */
+.beta-bandeau{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:90;display:flex;align-items:center;gap:10px;padding:8px 10px 8px 16px;border-radius:999px;background:var(--plein);color:var(--sur-plein);box-shadow:0 10px 30px -10px rgba(0,0,0,.45);font-size:.85rem;max-width:calc(100% - 24px)}
+.beta-bandeau b{font:900 .72rem var(--te);letter-spacing:.1em;text-transform:uppercase;background:var(--cit);color:#1d1d1d;padding:3px 9px;border-radius:999px;transform:rotate(-2deg)}
+.beta-bandeau button{border:0;border-radius:999px;padding:7px 13px;background:var(--neon);color:#0E2E28;font-weight:800}
+.beta-panneau{position:fixed;right:16px;bottom:70px;z-index:91;width:min(360px,calc(100% - 32px));padding:18px;border-radius:24px;background:var(--carte);color:var(--encre);border:1px solid var(--bord);box-shadow:0 20px 50px -20px rgba(0,0,0,.45)}
+.beta-panneau[hidden]{display:none}
+.beta-panneau h4{margin:0 0 4px;font:900 1rem var(--t)}
+.beta-panneau p{margin:0 0 12px;color:var(--doux);font-size:.85rem}
+.beta-panneau label{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-top:1px solid var(--bord);font-size:.9rem;cursor:pointer}
+.beta-panneau label small{display:block;color:var(--doux)}
+/* Essai 1 : barre fine */
+html.essai-fine .barre{border-radius:0;top:0;margin-top:0;width:100%;box-shadow:none;border-left:0;border-right:0}
+/* Essai 2 : grandes affiches */
+html.essai-grandes .grille,html.essai-grandes .docs{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))!important}
+/* Essai 3 : lecture confortable */
+html.essai-lecture body{font-size:18px;line-height:1.75}
+/* Essai 4 : surligneur sur les titres */
+html.essai-surligneur h1 em,html.essai-surligneur h1 mark,html.essai-surligneur .etiq{background:var(--cit);color:#1d1d1d;padding:0 .2em;transform:rotate(-1.5deg);display:inline-block}
