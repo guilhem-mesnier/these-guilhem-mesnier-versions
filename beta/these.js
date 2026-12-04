@@ -15,10 +15,39 @@ const nb=(n,mot)=>`${n} ${mot}${n>1?"s":""}`;
 const ord=n=>String(n).padStart(2,"0");
 const dernier=id=>actuels.find(d=>d.c===id);
 
+/* ---------- Les icônes dessinées pour le site (trait régulier, coins ronds) ---------- */
+const IC={
+ maison:'<path d="M3.6 10.4 12 3.8l8.4 6.6"/><path d="M5.8 8.9v10.3c0 .5.4.8.8.8h3.6v-5.1c0-.6.5-1.1 1.1-1.1h1.4c.6 0 1.1.5 1.1 1.1V20h3.6c.5 0 .8-.3.8-.8V8.9"/><path d="M16.2 5.6V3.9h1.9v3.2"/>',
+ collections:'<rect x="3.5" y="8.2" width="17" height="12" rx="2.2"/><path d="M6 5.4h12M8.5 2.8h7"/>',
+ documents:'<path d="M7.2 3h6.9l4.4 4.4V20a1 1 0 0 1-1 1H7.2a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M14 3v4.5h4.5M9.2 12.2h5.6M9.2 15.8h5.6"/>',
+ agenda:'<rect x="3.8" y="5.4" width="16.4" height="15" rx="2.2"/><path d="M3.8 10h16.4M8.4 3v4.4M15.6 3v4.4M8 13.8h.01M12 13.8h.01M16 13.8h.01M8 17.2h.01M12 17.2h.01"/>',
+ projet:'<circle cx="12" cy="12" r="3.4"/><path d="M12 2.8v3.4M12 17.8v3.4M2.8 12h3.4M17.8 12h3.4M5.5 5.5l2.4 2.4M16.1 16.1l2.4 2.4M5.5 18.5l2.4-2.4M16.1 7.9l2.4-2.4"/>',
+ horloge:'<circle cx="12" cy="12" r="8.6"/><path d="M12 7.2V12l3.2 2"/>',
+ livre:'<path d="M12 6.4c-2-1.6-4.7-2-7.6-1.3v13.1c2.9-.7 5.6-.3 7.6 1.3 2-1.6 4.7-2 7.6-1.3V5.1C16.7 4.4 14 4.8 12 6.4zM12 6.4v13.1"/>',
+ livres:'<rect x="4" y="3.8" width="3.6" height="16.4" rx=".8"/><rect x="9.6" y="3.8" width="3.6" height="16.4" rx=".8"/><path d="m15.3 5.6 3.2-.9 3.4 13.6-3.2.9z"/>',
+ toque:'<path d="M2.6 9.4 12 5l9.4 4.4L12 13.8z"/><path d="M6.6 11.4v4.3c1.5 1.4 3.3 2.1 5.4 2.1s3.9-.7 5.4-2.1v-4.3M21.4 9.4v5"/>',
+ groupe:'<circle cx="9" cy="8" r="3.2"/><path d="M3 20c.4-3.4 2.8-5.5 6-5.5s5.6 2.1 6 5.5M15.8 4.9a3.1 3.1 0 0 1 0 6.1M17.6 14.6c2 .6 3.2 2.5 3.4 5.4"/>',
+ boussole:'<circle cx="12" cy="12" r="8.6"/><path d="m15.4 8.6-2 5-4.8 1.8 2-5z"/>',
+ plume:'<path d="M4.2 19.8 5 15.6 15.4 5.2a2.1 2.1 0 0 1 3 3L8 18.6zM13.6 7l3 3M4 20.6h16"/>',
+ micro:'<rect x="9.2" y="3.4" width="5.6" height="11" rx="2.8"/><path d="M6.4 11.4a5.6 5.6 0 0 0 11.2 0M12 17v3.6M9 20.6h6"/>',
+ bulles:'<path d="M4.2 4.8h9.6c.6 0 1 .4 1 1v5.6c0 .6-.4 1-1 1H8.2l-3.2 2.6v-2.6h-.8c-.6 0-1-.4-1-1V5.8c0-.6.4-1 1-1z"/><path d="M17.4 9h2.4c.6 0 1 .4 1 1v5.6c0 .6-.4 1-1 1H19v2.6l-3.2-2.6h-4c-.6 0-1-.4-1-1v-.8"/>',
+ ampoule:'<path d="M9 17.6h6M10 20.6h4M12 3.4a6 6 0 0 0-3.7 10.7c.5.4.7.9.7 1.4v2.1h6v-2.1c0-.5.2-1 .7-1.4A6 6 0 0 0 12 3.4z"/>',
+ palette:'<path d="M12 3.4a8.6 8.6 0 0 0 0 17.2c1.3 0 1.9-1 1.4-2-.6-1.2.3-2.6 1.6-2.6h1.9a3.7 3.7 0 0 0 3.7-3.7c0-4.9-3.9-8.9-8.6-8.9z"/><circle cx="7.6" cy="11.4" r="1.1"/><circle cx="10" cy="7.6" r="1.1"/><circle cx="14.4" cy="7.6" r="1.1"/>',
+ dossier:'<path d="M3.4 7a1 1 0 0 1 1-1h4.7l2 2.1h8.5a1 1 0 0 1 1 1V19a1 1 0 0 1-1 1h-15.2a1 1 0 0 1-1-1z"/>',
+ etoile:'<path d="M12 3.4l2.5 5.3 5.8.7-4.3 4 1.1 5.7L12 16.3l-5.1 2.8 1.1-5.7-4.3-4 5.8-.7z"/>',
+ fleche:'<path d="M5 12h14M13 6l6 6-6 6"/>'};
+const ico=(n,cls)=>`<svg class="ic ${cls||""}" viewBox="0 0 24 24" aria-hidden="true">${IC[n]||IC.dossier}</svg>`;
+const ICK={pilotage:"horloge",lecture:"livre",biblio:"livres",cifre:"toque",personnes:"groupe",guides:"boussole",article:"plume",enquete:"micro",appels:"bulles",brainstorming:"ampoule",charte:"palette"};
+const icc=id=>ICK[id]||"dossier";
+/* Le papillon de la thèse (symbole vectoriel retenu dans le kit Lovable), ailes séparées pour l'animation */
+const AILE=`<path d="M106 60C110 31 138 10 166 12c24 2 33 25 28 48-5 23-27 33-56 33h-30z"/><path d="M108 93c24-1 52 9 57 28 5 19-10 33-28 31-19-2-29-21-29-39z"/><circle class="oeil" cx="153" cy="54" r="18"/><path class="ant" d="M101 68c-1-17 4-35 11-45"/><circle class="bout" cx="113" cy="20" r="5.5"/>`;
+const PAP=`<svg class="papillon" viewBox="0 0 200 160" aria-hidden="true"><g class="aile g"><g transform="translate(200 0) scale(-1 1)">${AILE}</g></g><g class="aile d"><g>${AILE}</g></g><rect class="corps" x="94.5" y="64" width="11" height="74" rx="5.5"/></svg>`;
+$$("[data-pap]").forEach(x=>x.innerHTML=PAP);
+
 /* Les images du kit : quatre versions (menthe ou mauve, clair ou sombre). Les dessins sont les plus travaillés : ils servent aux grandes illustrations. */
 const COLK={pilotage:["calendrier","calendrier"],lecture:["fiche-de-lecture","livre-et-note"],biblio:["bibliographie","livres-relies"],
  cifre:["toque","toque"],personnes:["groupe","groupe"],guides:["dossier","dossier"],article:["citation","guillemets"],enquete:["entretien","micro"],
- appels:["deux-bulles-qui-se-comprennent-mal","bulles-brisees"],piste:["organisation","universite"]};
+ appels:["deux-bulles-qui-se-comprennent-mal","bulles-brisees"],brainstorming:["brainstorming","bulles-brisees"]};
 const AFF=new Set(["pilotage","lecture","biblio","cifre","personnes","guides","article","enquete"]);
 const ck=id=>COLK[id]||["dossier","dossier"];
 const v=()=>(R.dataset.pal==="mauve"?"mauve":"menthe")+"-"+(R.dataset.mode==="sombre"?"sombre":"clair");
@@ -28,28 +57,40 @@ const pic=(n,cls)=>kit("pictos/"+n,cls);
 const des=(n,cls)=>kit("dessins/"+n,cls);
 function majImages(){
  $$("img.kit[data-k]").forEach(i=>i.src=src(i.dataset.k));
- const logo="picto/papillon-menthe"+(R.dataset.pal==="mauve"?"-mauve":"")+".webp";
- $$("img[data-logo]").forEach(i=>i.src=logo);$("link[rel=icon]").href=logo;
+ {const m=R.dataset.pal==="mauve",a=m?"#B86EFF":"#6AFFAF",n=m?"#330F4E":"#0E2E28";
+  const w=AILE.replace('class="oeil"',`fill="${n}"`).replace('class="ant"',`fill="none" stroke="${n}" stroke-width="5" stroke-linecap="round"`).replace('class="bout"',`fill="${n}"`);
+  $("link[rel=icon]").href="data:image/svg+xml,"+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 160"><g fill="${a}">${w}</g><g fill="${a}" transform="translate(200 0) scale(-1 1)">${w}</g><rect x="94.5" y="64" width="11" height="74" rx="5.5" fill="${n}"/></svg>`)}
  const m=$("meta[name=theme-color]");if(m)m.content=getComputedStyle(R).getPropertyValue("--fond").trim()||"#F3FBF6";
  $("#mode").setAttribute("aria-label",R.dataset.mode==="sombre"?"Passer en mode clair":"Passer en mode sombre");
  $$(".pal button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.pal===(R.dataset.pal||"menthe")))}
 function dateFr(d,court){const [a,m,j]=d.split("-");return `${+j} ${MOIS[+m-1]}${court?"":" "+a}`}
-const page1=d=>`p/${d.id}/1.webp`;
+const PB=DATA.pbase||"p/";const page1=(d,k=1)=>`${PB}${d.id}/${Math.min(k,d.pages||1)}.webp`;
 
 /* Navigation : barre du haut (ordinateur) et onglets du bas (téléphone) */
-const NAV=[["#/","miroir","Accueil"],["#/collections","dossier","Collections et playlists"],["#/tout","fiche-de-lecture","Documents"],["#/agenda","calendrier","Agenda"],["#/projet","puce-ia","Le projet"]];
-$("#nav").innerHTML=NAV.map(n=>`<a href="${n[0]}">${pic(n[1])}<span>${n[2]}</span></a>`).join("");
-$("#onglets").innerHTML=NAV.map(n=>`<a href="${n[0]}">${pic(n[1])}<span>${n[2].replace(" et playlists","")}</span></a>`).join("");
+const NAV=[["#/","maison","Accueil"],["#/collections","collections","Collections et playlists"],["#/tout","documents","Documents"],["#/agenda","agenda","Agenda"],["#/projet","projet","Le projet"]];
+$("#nav").innerHTML=NAV.map(n=>n[0]==="#/collections"?`<div class="menu-cp"><a href="#/collections" aria-haspopup="true">${ico(n[1])}<span>${n[2]}</span><svg class="chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></a>
+ <div class="deroule" role="menu"><a href="#/collections" role="menuitem">${ico("collections")}<span><b>Collections</b><small>${nb(DATA.cols.length,"collection")}, une par nature de travail</small></span></a><a href="#/collections?playlists" role="menuitem">${ico("etoile")}<span><b>Playlists</b><small>${nb(PL.length,"parcours")} tout prêts</small></span></a><a href="#/charte" role="menuitem">${ico("palette")}<span><b>Charte graphique</b><small>Couleurs, polices, papillon</small></span></a></div></div>`:`<a href="${n[0]}">${ico(n[1])}<span>${n[2]}</span></a>`).join("");
+$("#onglets").innerHTML=NAV.map(n=>`<a href="${n[0]}">${ico(n[1])}<span>${n[2].replace(" et playlists","")}</span></a>`).join("");
 
 /* ---------- Les briques ---------- */
-function affiche(c){ // l'affiche d'une collection : celle du kit, ou une affiche composée avec la première page
- if(AFF.has(c.id))return kit("affiches/"+c.id,"aff-img",c.t);
- const d=dernier(c.id);return `<span class="aff-gen">${d?`<img src="${page1(d)}" alt="" loading="lazy">`:""}${des(ck(c.id)[1],"ag-des")}<b>${e(c.t)}</b><small>Thèse CIFRE</small></span>`}
-function carte(d){const c=col(d.c);const neuf=(Date.now()-new Date(d.date))/864e5<10;
- return `<button class="doc" data-doc="${d.id}"><span class="vi"><img src="a/${d.id}.webp" alt="" loading="lazy" decoding="async">${d.ancienne?'<span class="badge anc">Version précédente</span>':neuf?'<span class="badge">Nouveau</span>':""}<span class="etq">Ouvrir</span></span><b>${e(d.t)}</b><small>${dateFr(d.date)} · ${nb(d.pages,"page")}${c?" · "+e(c.t):""}</small></button>`}
+/* L'affiche : dessinée par le site (dégradé, trame de points, anneaux, grand symbole, autocollants, titre d'affiche) */
+const VARS=["v0","v1","v2","v3"];
+function afficheArt(o){const autres=Object.values(ICK).filter(x=>x!==o.ic);const st=[0,3,6].map(k=>autres[(o.n*3+k)%autres.length]);
+ return `<span class="aff-art ${VARS[o.n%4]}"><span class="trame"></span><span class="anneaux"></span>
+  ${st.map((n,k)=>`<span class="sticker s${k}">${ico(n)}</span>`).join("")}
+  <span class="medaille">${ico(o.ic)}</span>
+  <span class="aa-haut"><i>${e(o.kick)}</i><i>${o.num}</i></span>
+  <span class="aa-titre">${e(o.t)}</span><span class="aa-bas">${e(o.bas)}</span></span>`}
+function affiche(c){const i=DATA.cols.indexOf(c);return afficheArt({n:i,ic:icc(c.id),kick:"Collection",num:ord(i+1),t:c.t,bas:c.n?nb(c.n,"document"):"À venir"})}
+function affichePL(p){const i=PL.indexOf(p);return afficheArt({n:i+2,ic:["etoile","boussole","horloge","toque","palette","bulles"][i%6],kick:"Playlist",num:ord(i+1),t:p.t,bas:nb(p.ids.length,"document")})}
+const aDesAnciennes=new Set(docs.filter(d=>d.ancienne).map(d=>d.c));
+const neuf=d=>(Date.now()-new Date(d.date))/864e5<10;
+const etat=d=>d.ancienne?'<span class="badge anc">Version précédente</span>':aDesAnciennes.has(d.c)&&dernier(d.c)===d?'<span class="badge der">Dernière version</span>':neuf(d)?'<span class="badge">Nouveau</span>':"";
+function carte(d){const c=col(d.c);
+ return `<button class="doc" data-doc="${d.id}"><span class="vi"><img src="a/${d.id}.webp" alt="" loading="lazy" decoding="async">${etat(d)}<span class="etq">Ouvrir</span></span><b><i class="pt">${ico(icc(d.c))}</i>${e(d.t)}</b><small>${dateFr(d.date)} · ${nb(d.pages,"page")}${c?" · "+e(c.t):""}</small></button>`}
 function posterCol(c){return `<a class="poster${c.n?"":" bientot"}" href="#/c/${c.id}"><span class="aff">${affiche(c)}</span><span class="poster-pied"><b>${e(c.t)}</b><small>${c.n?nb(c.n,"document"):"À venir"}</small></span></a>`}
-function posterPL(p){const ims=p.ids.slice(0,3).map(i=>parId[i]).filter(Boolean);
- return `<a class="poster pl" href="#/p/${p.id}"><span class="aff pl-aff"><span class="pile">${ims.map((d,k)=>`<img class="k${k}" src="a/${d.id}.webp" alt="">`).join("")}</span><span class="pl-txt"><small>Playlist</small><b>${e(p.t)}</b></span></span><span class="poster-pied"><b>${e(p.t)}</b><small>${nb(p.ids.length,"document")}</small></span></a>`}
+function posterPL(p){
+ return `<a class="poster pl" href="#/p/${p.id}"><span class="aff">${affichePL(p)}</span><span class="poster-pied"><b>${e(p.t)}</b><small>${nb(p.ids.length,"document")}</small></span></a>`}
 const FL=`<button class="fleche g" aria-label="Précédent"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button><button class="fleche d" aria-label="Suivant"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>`;
 function rangee(titre,html,o={}){return `<section class="rang apparait"><div class="titre-rangee"><div>${o.kick?`<p class="kick">${o.kick}</p>`:""}<h2 class="titre">${titre}</h2>${o.chapeau?`<p class="chapeau">${o.chapeau}</p>`:""}</div>${o.lien?`<a class="voir" href="${o.lien[0]}">${o.lien[1]}</a>`:""}</div>
  <div class="rail">${FL}<div class="piste ${o.cls||""}">${html}</div></div></section>`}
@@ -59,10 +100,11 @@ function rangee(titre,html,o={}){return `<section class="rang apparait"><div cla
 function heros(){
  const liste=[...pleines,...DATA.cols.filter(c=>!c.n)];
  return `<div id="heros" aria-roledescription="carrousel" aria-label="Les collections de la thèse"><div class="heros-cadre"><div class="piste-heros">${liste.map((c,i)=>{const d=dernier(c.id),l=actuels.filter(x=>x.c===c.id);
-  return `<article class="diap${i?"":" on"}" aria-label="${e(c.t)}"><span class="art"${d?` style="background-image:url('${page1(d)}')"`:""}></span><span class="voile-d"></span>${des(ck(c.id)[1],"d-des")}
+  const t=d&&d.tein?d.tein[0]:"neutre";
+  return `<article class="diap${i?"":" on"}" data-teinte="${t}" aria-label="${e(c.t)}"><span class="art-mur">${l.length?`<span class="am-in">${[...l,...l,...l,...l].slice(0,10).map(x=>`<img src="a/${x.id}.webp" alt="" decoding="async">`).join("")}</span>`:""}</span><span class="art-trame"></span><span class="art-ic">${ico(icc(c.id))}</span><span class="voile-d"></span>${des(ck(c.id)[1],"d-des")}
    <a class="tout" href="#/c/${c.id}" tabindex="-1" aria-hidden="true"></a>
-   <div class="contenu"><span class="etiq">Collection ${ord(DATA.cols.indexOf(c)+1)} sur ${ord(DATA.cols.length)}</span><h2>${e(c.t)}</h2><p>${e(c.d)}</p>
-    <div class="meta">${c.n?`${nb(c.n,"document")} · mis à jour le ${dateFr(d.date)}`:"À venir"}</div>
+   <div class="contenu"><span class="etiq">${ico(icc(c.id))}Collection ${ord(DATA.cols.indexOf(c)+1)} sur ${ord(DATA.cols.length)}</span><h2>${e(c.t)}</h2><p>${e(c.d)}</p>
+    <div class="meta">${c.n?`<span class="badge der">Dernière version</span> ${nb(c.n,"document")} · mis à jour le ${dateFr(d.date)}`:"À venir"}</div>
     <div class="etiquettes">${l.slice(0,3).map(x=>`<span>${e(x.t.length>34?x.t.slice(0,32)+"…":x.t)}</span>`).join("")||`<span>${e(c.bientot||"Bientôt")}</span>`}</div>
     <div class="bas-heros"><a class="btn glace" href="#/c/${c.id}" draggable="false"><svg viewBox="0 0 24 24"><path d="M4 5.5c3-1.2 5.7-1 8 .8 2.3-1.8 5-2 8-.8v13c-3-1.2-5.7-1-8 .8-2.3-1.8-5-2-8-.8zM12 6.3v13"/></svg> Découvrir</a></div></div>
    <a class="u-carte" href="#/c/${c.id}" tabindex="-1">${affiche(c)}</a></article>`}).join("")}</div>${FL}</div>
@@ -102,10 +144,10 @@ function armerRails(){$$(".rail").forEach(f=>{const r=$(".piste",f);if(!r)return
  const etat=()=>{f.classList.toggle("debut",r.scrollLeft<8);f.classList.toggle("fin",r.scrollLeft+r.clientWidth>r.scrollWidth-8)};r.addEventListener("scroll",etat,{passive:true});etat()})}
 
 /* ---------- Les six tuiles, juste sous le carrousel ---------- */
-const TUILES=[["#/projet","Le projet de thèse","miroir","cifre"],["#/c/lecture","Fiches de lecture","livre-et-note","lecture"],["#/c/biblio","Bibliographie","livres-relies","biblio"],
- ["#/c/article","L'article","guillemets","article"],["#/c/enquete","L'enquête","micro","enquete"],["#/agenda","L'agenda","calendrier","pilotage"]];
-function tuiles(){return `<section class="tuiles apparait" aria-label="Les grandes parties">${TUILES.map(([h,t,d,c])=>{const x=dernier(c);
- return `<a class="tl" href="${h}"><span class="bg"${x?` style="background-image:url('${page1(x)}')"`:""}></span>${des(d,"tl-des")}<b>${t}</b></a>`}).join("")}</section>`}
+const BRAIN=!!col("brainstorming");
+const TUILES=[["#/projet","Le projet","toque","cifre"],["#/c/lecture","Lectures","livre","lecture"],["#/c/biblio","Bibliographie","livres","biblio"],
+ ["#/c/article","L'article","plume","article"],BRAIN?["#/c/brainstorming","Brainstorming","ampoule","brainstorming"]:["#/c/enquete","L'enquête","micro","enquete"],["#/charte","Charte graphique","palette","guides"]];
+function tuiles(){return `<section class="tuiles apparait" aria-label="Les grands mondes">${TUILES.map(([h,t,ic],n)=>`<a class="tl ${VARS[n%4]}" href="${h}"><span class="trame"></span><span class="tl-logo">${ico(ic)}<b>${e(t)}</b></span></a>`).join("")}</section>`}
 
 /* ---------- Les pages ---------- */
 function accueil(){
@@ -164,21 +206,27 @@ function projet(){
   <div class="note">${des("bouclier")}<span>Les rôles, la revue et le découpage du travail restent à fixer avec les deux chercheurs. Rien n'est figé à ce stade.</span></div>`,"p-ouvert")}`}
 
 function collectionsEtPlaylists(onglet){const pl=onglet==="playlists";
- return `<div class="tete apparait">${des(pl?"pile-de-livres":"dossier","tete-des")}<div><span class="etiq">Collections et playlists</span><h1>${pl?"Des parcours tout prêts":"Les collections, rangées par nature de travail"}</h1><p>${pl?"Une playlist rassemble des documents de collections différentes autour d'une question : par où commencer, quoi envoyer, comment présenter le projet.":"Les noms ne changent pas avec le temps : ce qui évolue, ce sont les documents à l'intérieur. Les collections encore vides s'ouvriront au fil de la thèse."}</p></div></div>
- <div class="bascule-cp apparait"><a href="#/collections" class="${pl?"":"on"}">${pic("dossier")}Collections <i>${DATA.cols.length}</i></a><a href="#/collections?playlists" class="${pl?"on":""}">${pic("pile-de-livres")}Playlists <i>${PL.length}</i></a></div>
+ const affs=[...DATA.cols.map(c=>`<span class="mur-a aff">${affiche(c)}</span>`),...PL.map(p=>`<span class="mur-a aff">${affichePL(p)}</span>`)];
+ return `${murTete(affs,null,"Collections et playlists",pl?"Les playlists":"Les collections",pl?"Une playlist rassemble des documents de collections différentes autour d'une question : par où commencer, quoi envoyer, comment présenter le projet.":"Une collection par nature de travail. Les noms ne changent pas avec le temps : ce qui évolue, ce sont les documents à l'intérieur.",
+  `<div class="bascule-cp"><a href="#/collections" class="${pl?"":"on"}">${ico("collections")}Collections <i>${DATA.cols.length}</i></a><a href="#/collections?playlists" class="${pl?"on":""}">${ico("etoile")}Playlists <i>${PL.length}</i></a></div>`)}
  <section class="rang"><div class="grille-posters">${pl?PL.map(posterPL).join(""):DATA.cols.map(posterCol).join("")}</div></section>
  ${rangee(pl?"Les collections":"Les playlists",pl?DATA.cols.map(posterCol).join(""):PL.map(posterPL).join(""),{kick:"Voir aussi",cls:"posters"})}`}
 
+function murTete(items,ic,etiq,titre,texte,bas,cls){const m=[...items,...items].join("");
+ return `<section class="tc-tete apparait ${cls||""}"><div class="mur" aria-hidden="true"><div class="mur-in">${m}</div><div class="mur-in inv">${m}</div></div><div class="tc-voile"></div>
+  <div class="tc-centre">${ic?`<span class="tc-logo">${ico(ic)}</span>`:`<span class="tc-pap">${PAP}</span>`}<span class="etiq">${etiq}</span><h1>${titre}</h1>${texte?`<p>${texte}</p>`:""}${bas||""}</div></section>`}
+const couv=d=>`<span class="mur-a"><img src="a/${d.id}.webp" alt="" decoding="async"></span>`;
 function enTete(aff,etiq,titre,texte,chiffres,dessin){return `<div class="tete-col apparait"><div class="tc-affiche">${aff}</div><div class="tc-texte"><span class="etiq">${etiq}</span><h1>${titre}</h1><p>${texte}</p><div class="tc-chiffres">${chiffres}</div></div>${dessin?des(dessin,"tc-des"):""}</div>`}
 function collection(id){const c=col(id);if(!c)return accueil();
  const l=actuels.filter(d=>d.c===id),anc=docs.filter(d=>d.c===id&&d.ancienne),i=DATA.cols.indexOf(c),pages=l.reduce((s,d)=>s+d.pages,0);
- return `${enTete(affiche(c),`Collection ${ord(i+1)} sur ${ord(DATA.cols.length)}`,e(c.t),e(c.d),`<span>${l.length?nb(l.length,"document"):"À venir"}</span>${pages?`<span>${nb(pages,"page")}</span>`:""}${anc.length?`<span>${nb(anc.length,"version")} précédente${anc.length>1?"s":""}</span>`:""}${l[0]?`<span>mis à jour le ${dateFr(l[0].date)}</span>`:""}`,ck(c.id)[1])}
+ const tous=docs.filter(d=>d.c===id),mur=(tous.length?tous:actuels).slice(0,12).map(couv);
+ return `${murTete(mur,icc(c.id),`Collection ${ord(i+1)} sur ${ord(DATA.cols.length)}`,e(c.t),e(c.d),`<div class="tc-chiffres"><span>${l.length?nb(l.length,"document"):"À venir"}</span>${pages?`<span>${nb(pages,"page")}</span>`:""}${anc.length?`<span>${nb(anc.length,"version")} précédente${anc.length>1?"s":""}</span>`:""}${l[0]?`<span>mis à jour le ${dateFr(l[0].date)}</span>`:""}</div>`,VARS[i%4])}
  <section class="rang">${l.length?`<div class="grille">${l.map(carte).join("")}</div>`:`<div class="vide">${des(ck(c.id)[1])}<div><b>À venir.</b><br>${e(c.bientot||"Cette collection se remplira bientôt.")}</div></div>`}
  ${anc.length?`<details class="anciennes"><summary>Les versions précédentes (${anc.length})</summary><div class="grille">${anc.map(carte).join("")}</div></details>`:""}</section>
  ${rangee("Les autres collections",DATA.cols.filter(x=>x.id!==id).map(posterCol).join(""),{kick:"Continuer",cls:"posters",lien:["#/collections","Tout voir"]})}`}
 function playlist(id){const p=PL.find(x=>x.id===id);if(!p)return collectionsEtPlaylists("playlists");
  const l=p.ids.map(i=>parId[i]).filter(Boolean),ims=l.slice(0,3);
- return `${enTete(`<span class="aff pl-aff"><span class="pile">${ims.map((d,k)=>`<img class="k${k}" src="a/${d.id}.webp" alt="">`).join("")}</span><span class="pl-txt"><small>Playlist</small><b>${e(p.t)}</b></span></span>`,"Playlist",e(p.t),e(p.d),`<span>${nb(l.length,"document")}</span><span>${nb(l.reduce((s,d)=>s+d.pages,0),"page")}</span>`,"pile-de-livres")}
+ return `${murTete(l.slice(0,12).map(couv),["etoile","boussole","horloge","toque","palette","bulles"][PL.indexOf(p)%6],"Playlist",e(p.t),e(p.d),`<div class="tc-chiffres"><span>${nb(l.length,"document")}</span><span>${nb(l.reduce((s,d)=>s+d.pages,0),"page")}</span></div>`,VARS[(PL.indexOf(p)+2)%4])}
  <section class="rang"><div class="grille">${l.map(carte).join("")}</div></section>
  ${rangee("Les autres playlists",PL.filter(x=>x.id!==id).map(posterPL).join(""),{kick:"Continuer",cls:"posters",lien:["#/collections?playlists","Tout voir"]})}`}
 
@@ -202,7 +250,7 @@ function mentions(){return `<div class="tete apparait">${des("bouclier","tete-de
  <h2>Qui publie ce site</h2><p>Guilhem Mesnier, à titre personnel, dans le cadre de son projet de thèse CIFRE en sciences de l'information et de la communication (Laboratoire Communication et Sociétés, Université Clermont Auvergne). Hébergement : GitHub Pages (GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis).</p>
  <h2>À quoi il sert</h2><p>À ranger et à relire les documents de travail de la thèse, et à les partager avec le directeur de thèse pressenti. Il n'est pas référencé par les moteurs de recherche, il n'a aucun but commercial, il ne vend rien, ne contient aucune publicité et ne recueille aucune donnée sur ses visiteurs. Les seuls réglages gardés sur votre appareil sont la palette et le mode clair ou sombre.</p>
  <h2>Les documents</h2><p>Les documents sont des travaux personnels et universitaires en cours. Ils ne sont pas destinés à être diffusés, copiés ou réutilisés. Merci de ne pas les transmettre sans l'accord de leur auteur.</p>
- ${DATA.edition==="public"?`<h2>La typographie</h2><p>Le site utilise une police libre, dérivée de Mona Sans (© 2022 The Mona Sans Project Authors), publiée sous la licence SIL Open Font License 1.1, qui en permet l'usage, y compris commercial, et la redistribution. Conformément à cette licence, la version dérivée porte un autre nom et le texte de la licence est joint au site : <a href="polices/OFL.txt">polices/OFL.txt</a>.</p><h2>Les éléments graphiques</h2><p>Les pictogrammes, les illustrations, les couleurs et la mise en page ont été créés pour ce projet par Guilhem Mesnier.</p>`:`<h2>La typographie et les éléments graphiques</h2><p>La mise en forme du site reprend, à titre pédagogique et pour un usage strictement académique, non commercial et non public, des polices et des éléments graphiques dont les droits appartiennent à leurs titulaires. Aucun de ces éléments n'est proposé au téléchargement ni à la redistribution. Tout titulaire de droits qui souhaite leur retrait peut écrire à l'auteur : ils seront retirés sans délai.</p>`}
+ ${DATA.edition==="public"?`<h2>La typographie</h2><p>Le site utilise une police libre, dérivée de Mona Sans (© 2022 The Mona Sans Project Authors), publiée sous la licence SIL Open Font License 1.1, qui en permet l'usage, y compris commercial, et la redistribution. Conformément à cette licence, la version dérivée porte un autre nom et le texte de la licence est joint au site : <a href="polices/OFL.txt">polices/OFL.txt</a>. Les grands titres utilisent Figtree (© 2022 The Figtree Project Authors), publiée sous la même licence SIL Open Font License 1.1.</p><h2>Les éléments graphiques</h2><p>Les pictogrammes, les illustrations, les couleurs et la mise en page ont été créés pour ce projet par Guilhem Mesnier.</p>`:`<h2>La typographie et les éléments graphiques</h2><p>La mise en forme du site reprend, à titre pédagogique et pour un usage strictement académique, non commercial et non public, des polices et des éléments graphiques dont les droits appartiennent à leurs titulaires. Aucun de ces éléments n'est proposé au téléchargement ni à la redistribution. Tout titulaire de droits qui souhaite leur retrait peut écrire à l'auteur : ils seront retirés sans délai.</p>`}
  <h2>Contact</h2><p>Pour toute demande, notamment de retrait : par l'intermédiaire du Laboratoire Communication et Sociétés de l'Université Clermont Auvergne, ou directement auprès de Guilhem Mesnier.</p>
  </section>`}
 
@@ -235,11 +283,11 @@ function montrer(n){V.i=Math.max(0,Math.min(V.ims.length-1,n));
  zoomer(1,false);im.style.opacity=0;im.onload=()=>{im.style.opacity=1;zoomer(V.z,false)};im.src=V.ims[V.i];im.alt=`Page ${V.i+1}`;if(im.complete)im.style.opacity=1;
  sc.scrollTop=0;sc.scrollLeft=0;etatPage();if(V.ims[V.i+1])new Image().src=V.ims[V.i+1]}
 function ouvrir(id){const d=parId[id];if(!d)return;const c=col(d.c);
- V.ims=Array.from({length:d.pages},(_,k)=>`p/${d.id}/${k+1}.webp`);V.i=0;V.z=1;V.ajust="";V.d=`${c?c.t+" · ":""}${dateFr(d.date)}`;
+ V.ims=Array.from({length:d.pages},(_,k)=>`${PB}${d.id}/${k+1}.webp`);V.i=0;V.z=1;V.ajust="";V.d=`${c?c.t+" · ":""}${dateFr(d.date)}`;
  $("#visio .film").innerHTML="";sc.classList.remove("film-on");
  VI.classList.toggle("paysage",!!d.paysage);VI.classList.toggle("seul",d.pages<2);
- $("#v-t").textContent=d.t;const t=$("#v-tel");t.href=`f/${d.id}.pdf`;t.download=d.t+".pdf";
- $("#visio .miniatures").innerHTML=d.pages>1?V.ims.map((s,j)=>`<button aria-label="Page ${j+1}" data-m="${j}"><img src="p/${d.id}/m${j+1}.webp" alt="" loading="lazy"></button>`).join(""):"";
+ $("#v-ic").innerHTML=ico(icc(d.c));$("#v-t").textContent=d.t;V.d=`${d.ancienne?"Version précédente":aDesAnciennes.has(d.c)&&dernier(d.c)===d?"Dernière version":nb(d.pages,"page")} · ${V.d}`;const t=$("#v-tel");t.href=`f/${d.id}.pdf`;t.download=d.t+".pdf";
+ $("#visio .miniatures").innerHTML=d.pages>1?V.ims.map((s,j)=>`<button aria-label="Page ${j+1}" data-m="${j}"><img src="${PB}${d.id}/m${j+1}.webp" alt="" loading="lazy"></button>`).join(""):"";
  VI.hidden=false;requestAnimationFrame(()=>VI.classList.add("on"));R.classList.add("fige");montrer(0)}
 function fermer(){if(VI.hidden)return;if(document.fullscreenElement)document.exitFullscreen?.();VI.classList.remove("on");VI.hidden=true;R.classList.remove("fige");im.removeAttribute("src")}
 $("#v-x").onclick=fermer;$("#visio .voile").onclick=fermer;
@@ -281,10 +329,26 @@ addEventListener("keydown",ev=>{if(ev.key==="Escape"){fermer();fermerCherche()}
 let guet=null;function apparition(){const el=$$(".apparait",app);if(!("IntersectionObserver" in window)){el.forEach(x=>x.classList.add("vu"));return}
  guet?.disconnect();guet=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add("vu");guet.unobserve(x.target)}}),{rootMargin:"0px 0px -6% 0px",threshold:.02});el.forEach(x=>guet.observe(x))}
 
+/* ---------- Le monde Charte graphique ---------- */
+function charte(){const PAL=[["Menthe","#6AFFAF","Couleur vive des ailes, des liens et des repères."],["Vert profond","#1B4D40","Fonds pleins et titres en mode clair."],["Vert nuit","#0E2E28","Texte et yeux du papillon."],["Menthe pâle","#E6FFF1","Fonds doux, texte sur fond sombre."],
+  ["Lavande","#B86EFF","Couleur vive de la palette mauve."],["Violet","#5B1D95","Fonds pleins de la palette mauve."],["Violet nuit","#330F4E","Texte de la palette mauve."],["Lavande pâle","#F1E3FF","Fonds doux de la palette mauve."],["Citron","#FFFA66","Un point de lumière, jamais plus."]];
+ const ch=docs.filter(d=>/charte/i.test(d.t));
+ return `<div class="tete apparait"><span class="tete-pap">${PAP}</span><div><span class="etiq">${ico("palette")}Charte graphique</span><h1>Le papillon, deux palettes, une seule police</h1><p>Tout ce qui donne au projet son visage : le symbole, les couleurs, la typographie et les règles pour s'en servir sans les abîmer.</p></div></div>
+ <section class="rang apparait"><p class="kick">Le symbole</p><h2 class="titre">Le papillon</h2><p class="sous">Des ailes rondes, les deux du haut plus grandes, et sur chacune un rond plein : l'œil, ou le miroir. Il existe en quatre versions, qui suivent la palette et le mode.</p>
+  <div class="logos4">${[["menthe","clair"],["menthe","sombre"],["mauve","clair"],["mauve","sombre"]].map(([p,m])=>`<figure class="lg ${p} ${m}"><span class="lg-pap">${PAP}</span><figcaption>${p==="menthe"?"Menthe":"Mauve"}, fond ${m}</figcaption></figure>`).join("")}</div></section>
+ <section class="rang apparait"><p class="kick">Les couleurs</p><h2 class="titre">Deux palettes et un citron</h2><div class="nuancier">${PAL.map(([n,h,t])=>`<button class="nuance" data-hex="${h}" style="--c:${h}"><span class="pastille"></span><b>${n}</b><code>${h}</code><small>${t}</small></button>`).join("")}</div><p class="note">Un clic sur une couleur copie son code.</p></section>
+ <section class="rang apparait"><p class="kick">La typographie</p><h2 class="titre">Une famille, trois largeurs</h2>
+  <div class="typo"><div class="ty std"><small>Standard · le texte, les titres de pages, les menus</small><p>L'IA, miroir de l'incommunication</p></div>
+  <div class="ty cond"><small>Condensed · seulement les grands titres d'affiche</small><p>Miroir</p></div>
+  <div class="ty ext"><small>Extended · les petites étiquettes, avec la Condensed</small><p>Thèse CIFRE</p></div></div>
+  <p class="note">La règle : la Standard partout par défaut. La Condensed ne sert qu'aux grands titres d'affiche, presque toujours accompagnée de l'Extended.</p></section>
+ <section class="rang apparait"><p class="kick">Les pictogrammes</p><h2 class="titre">Un trait régulier, des coins ronds</h2><div class="icones">${Object.keys(IC).map(n=>`<span>${ico(n)}<small>${n}</small></span>`).join("")}</div></section>
+ ${ch.length?rangee("Les documents de la charte",ch.map(carte).join(""),{kick:"À télécharger"}):""}`}
+
 /* ---------- Les routes ---------- */
 function route(){const h=location.hash||"#/";fermer();if(arretHeros){arretHeros();arretHeros=null}
- let html;if(h.startsWith("#/c/"))html=collection(h.slice(4));else if(h.startsWith("#/p/"))html=playlist(h.slice(4));else if(h.startsWith("#/collections"))html=collectionsEtPlaylists(h.includes("playlists")?"playlists":"");else if(h==="#/tout")html=tout();else if(h==="#/agenda")html=agenda();else if(h==="#/projet")html=projet();else if(h==="#/mentions")html=mentions();else if(h.startsWith("#/q/"))html=recherche(decodeURIComponent(h.slice(4)));else html=accueil();
- app.innerHTML=html;const actif=h.startsWith("#/c/")||h.startsWith("#/p/")||h.startsWith("#/collections")?"#/collections":h.startsWith("#/q/")?"":h;
+ let html;if(h.startsWith("#/c/"))html=collection(h.slice(4));else if(h.startsWith("#/p/"))html=playlist(h.slice(4));else if(h.startsWith("#/collections"))html=collectionsEtPlaylists(h.includes("playlists")?"playlists":"");else if(h==="#/tout")html=tout();else if(h==="#/agenda")html=agenda();else if(h==="#/projet")html=projet();else if(h==="#/mentions")html=mentions();else if(h==="#/charte")html=charte();else if(h.startsWith("#/q/"))html=recherche(decodeURIComponent(h.slice(4)));else html=accueil();
+ app.innerHTML=html;const actif=h.startsWith("#/c/")||h.startsWith("#/p/")||h.startsWith("#/collections")||h==="#/charte"?"#/collections":h.startsWith("#/q/")?"":h;
  $$(".nav a,.onglets a").forEach(a=>a.classList.toggle("on",a.getAttribute("href")===actif));
  R.classList.toggle("page-accueil",h==="#/"||h==="");
  animerHeros();armerRails();apparition();scrollTo({top:0,behavior:"instant"});$("#barre").classList.remove("cachee")}
@@ -298,6 +362,12 @@ matchMedia("(prefers-color-scheme: dark)").addEventListener("change",m=>{try{if(
 /* ---------- La barre flottante disparaît quand on descend, revient quand on remonte ---------- */
 let y0=0;addEventListener("scroll",()=>{const y=scrollY,b=$("#barre");if(y>y0+3&&y>90)b.classList.add("cachee");else if(y<y0-3||y<60)b.classList.remove("cachee");b.classList.toggle("defile",y>12);y0=y},{passive:true});
 
+/* Copier une couleur de la charte */
+app.addEventListener("click",ev=>{const b=ev.target.closest(".nuance");if(!b)return;navigator.clipboard?.writeText(b.dataset.hex);b.classList.add("copie");setTimeout(()=>b.classList.remove("copie"),1200)});
+/* Le papillon qui s'ouvre, une fois par visite */
+(()=>{const I=$("#intro");if(!I)return;let vu=false;try{vu=sessionStorage.getItem("th-intro")}catch(x){}
+ if(vu||matchMedia("(prefers-reduced-motion: reduce)").matches)return;I.hidden=false;requestAnimationFrame(()=>I.classList.add("joue"));
+ const fin=()=>{I.classList.add("part");setTimeout(()=>I.hidden=true,700);try{sessionStorage.setItem("th-intro","1")}catch(x){}};setTimeout(fin,2300);I.onclick=fin})();
 $("#fait").textContent="Mis à jour le "+DATA.fait+".";
 majImages();route();
 })();

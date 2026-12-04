@@ -543,3 +543,231 @@ html.fige,html.fige body{overflow:hidden}
 #visio .titre b{font-size:1rem}
 @media (max-width:760px){.diap h2{font-size:1.6rem}}
 .tete-col .tc-affiche>.aff-gen{display:flex}
+
+/* ==================== Interface 4 (4 décembre 2026 au soir) ==================== */
+.ic{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ic circle[r="1.1"]{fill:currentColor;stroke:none}
+.nav a .ic,.onglets a .ic{width:19px;height:19px}
+.nav a,.menu-cp>a{display:flex;align-items:center;gap:8px}
+/* Le papillon de la barre */
+.papillon{display:block;width:100%;height:100%;overflow:visible}
+.papillon .aile path{fill:var(--neon)}.papillon .aile .oeil{fill:var(--encre)}.papillon .corps{fill:var(--encre)}
+[data-mode=sombre] .papillon .aile .oeil{fill:var(--sur-plein)}[data-mode=sombre] .papillon .corps{fill:var(--sur-plein)}
+.marque .pap{width:42px;height:40px;display:block;flex:none}
+.marque .papillon .aile{transform-box:fill-box;transition:transform .5s cubic-bezier(.3,1.6,.4,1)}
+.marque .papillon .aile.g{transform-origin:right center}.marque .papillon .aile.d{transform-origin:left center}
+.marque:hover .papillon .aile{transform:scaleX(.55)}
+/* Le menu Collections et playlists */
+.menu-cp{position:relative}
+.menu-cp>a{padding:9px 14px;border-radius:999px;text-decoration:none;color:var(--doux);font-weight:700;font-size:.9rem}
+.menu-cp .chev{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;transition:transform .25s}
+.menu-cp:hover .chev,.menu-cp:focus-within .chev{transform:rotate(180deg)}
+.menu-cp .deroule{position:absolute;left:50%;top:calc(100% + 10px);width:330px;padding:8px;border-radius:22px;background:var(--carte);border:1px solid var(--bord);box-shadow:0 24px 50px -20px rgba(0,0,0,.45);
+ opacity:0;visibility:hidden;transform:translate(-50%,-6px) scale(.98);transition:opacity .2s,transform .25s,visibility .2s;z-index:50}
+.menu-cp .deroule::before{content:"";position:absolute;left:0;right:0;top:-12px;height:12px}
+.menu-cp:hover .deroule,.menu-cp:focus-within .deroule{opacity:1;visibility:visible;transform:translate(-50%,0) scale(1)}
+.deroule a{display:flex;gap:14px;align-items:center;padding:12px 14px;border-radius:16px;text-decoration:none;color:var(--encre)}
+.deroule a .ic{width:24px;height:24px;padding:9px;box-sizing:content-box;border-radius:12px;background:color-mix(in srgb,var(--neon) 30%,transparent);color:var(--acc)}
+.deroule a b{display:block;font-weight:800;font-size:.95rem}.deroule a small{display:block;color:var(--doux);font-size:.8rem;line-height:1.3}
+.deroule a:hover{background:color-mix(in srgb,var(--neon) 16%,transparent)}
+.menu-cp.on>a,.menu-cp>a.on{color:var(--encre);background:var(--carte)}
+/* L'ouverture : le papillon qui ouvre ses ailes */
+.intro{position:fixed;inset:0;z-index:200;display:grid;place-content:center;justify-items:center;gap:14px;background:radial-gradient(circle at 50% 42%,var(--plein),color-mix(in srgb,var(--plein) 60%,#000));color:var(--sur-plein);transition:opacity .6s,transform .6s;cursor:pointer}
+.intro .pap{width:min(42vw,220px);aspect-ratio:840/770}
+.intro .papillon .aile{transform-box:fill-box;transform:scaleX(.04);opacity:.2}
+.intro .papillon .aile.g{transform-origin:right center}.intro .papillon .aile.d{transform-origin:left center}
+.intro.joue .papillon .aile{animation:ouvrir 1.5s cubic-bezier(.3,1.25,.4,1) .15s forwards}
+@keyframes ouvrir{0%{transform:scaleX(.04);opacity:.2}45%{transform:scaleX(1.06);opacity:1}62%{transform:scaleX(.7)}80%{transform:scaleX(1.02)}100%{transform:scaleX(1);opacity:1}}
+.intro b{font:900 clamp(1.4rem,3vw,2.2rem)/1.1 var(--t);opacity:0;transform:translateY(10px);transition:.6s .9s}
+.intro small{font:700 .72rem var(--te);letter-spacing:.18em;text-transform:uppercase;opacity:0;transition:.6s 1.1s}
+.intro.joue b,.intro.joue small{opacity:1;transform:none}
+.intro.part{opacity:0;transform:scale(1.04);pointer-events:none}
+/* Pictogrammes devant les noms, mention de version */
+.pt{display:inline-grid;place-items:center;width:1.55em;height:1.55em;margin-right:.45em;vertical-align:-.38em;border-radius:.5em;background:color-mix(in srgb,var(--neon) 30%,transparent);color:var(--acc);font-style:normal}
+.pt .ic{width:.95em;height:.95em}
+.badge.der{background:var(--neon);color:#0E2E28}
+.badge.neuf{left:auto;right:10px;background:var(--cit)}
+.diap .meta .badge{position:static;display:inline-block;margin-right:6px;vertical-align:1px}
+/* La visionneuse : titre en casse normale, plus serré */
+#visio .haut{padding:10px 12px 10px 18px;gap:12px}
+#visio .titre{display:flex;flex-direction:column;gap:3px;min-width:0}
+#visio .titre b{font:800 1.08rem/1.25 var(--t);text-transform:none;letter-spacing:-.01em;display:flex;align-items:center}
+#visio .titre b .pt{background:rgba(255,255,255,.14);color:#fff;flex:none}
+#visio .titre small{font:600 .8rem/1.2 var(--t);letter-spacing:0;color:rgba(255,255,255,.68);padding-left:calc(1.55em + .45em)}
+/* Le carrousel : la couleur du dossier sur la carte, le contour, l'ombre et le halo */
+.diap{--tt:var(--neon)}
+.diap[data-teinte=vert]{--tt:#6AFFAF}.diap[data-teinte=violet]{--tt:#B86EFF}
+.diap[data-teinte=vert] .voile-d{background:linear-gradient(90deg,#0B2a23 0%,rgba(14,46,40,.86) 36%,rgba(14,46,40,.3) 66%,transparent),radial-gradient(circle at 78% 30%,rgba(106,255,175,.3),transparent 50%)}
+.diap[data-teinte=violet] .voile-d{background:linear-gradient(90deg,#1f0933 0%,rgba(51,15,78,.86) 36%,rgba(51,15,78,.3) 66%,transparent),radial-gradient(circle at 78% 30%,rgba(184,110,255,.32),transparent 50%)}
+.diap.on{box-shadow:0 0 0 2px color-mix(in srgb,var(--tt) 85%,#fff),0 0 60px -10px color-mix(in srgb,var(--tt) 55%,transparent),0 26px 40px -18px rgba(0,0,0,.55)}
+.diap .u-carte{box-shadow:0 0 0 1.5px color-mix(in srgb,var(--tt) 80%,#fff),0 28px 60px -18px color-mix(in srgb,var(--tt) 30%,#000)}
+.diap .etiq .ic,.etiq .ic{width:13px;height:13px;margin:-2px 6px 0 0;vertical-align:middle;stroke-width:2.2}
+.diap h2{text-transform:none;font:900 clamp(1.9rem,3.6vw,3.4rem)/.98 var(--t);letter-spacing:-.02em}
+.diap .d-des{display:none}
+#heros .points{display:flex;justify-content:center;align-items:center;gap:8px;margin-top:-8px;height:20px}
+#heros .points button{width:8px;height:8px;padding:0;border-radius:4px;display:block;background:color-mix(in srgb,var(--encre) 26%,transparent);transition:width .35s cubic-bezier(.2,.8,.2,1),background .3s}
+#heros .points button::before{content:none}
+#heros .points button.on{width:26px;background:var(--acc2)}
+/* L'affiche dessinée */
+.aff-art{position:absolute;inset:0;display:block;overflow:hidden;isolation:isolate;color:#fff;--a:#6AFFAF;--b:#1B4D40;--c:#0E2E28}
+.aff-art.v1{--a:#B86EFF;--b:#5B1D95;--c:#1f0933}.aff-art.v2{--a:#6AFFAF;--b:#5B1D95;--c:#170926}.aff-art.v3{--a:#FFFA66;--b:#1B4D40;--c:#0A211C}
+.aff-art{background:radial-gradient(120% 80% at 80% 0%,color-mix(in srgb,var(--a) 55%,transparent),transparent 55%),radial-gradient(90% 70% at 0% 100%,color-mix(in srgb,var(--b) 90%,transparent),transparent 70%),linear-gradient(165deg,var(--b),var(--c) 70%)}
+.aff-art .trame,.tl .trame{position:absolute;inset:0;z-index:-1;background-image:radial-gradient(circle,rgba(255,255,255,.22) 1.1px,transparent 1.5px);background-size:9px 9px;-webkit-mask-image:linear-gradient(200deg,#000,transparent 65%);mask-image:linear-gradient(200deg,#000,transparent 65%)}
+.aff-art .anneaux{position:absolute;left:50%;top:40%;width:150%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;z-index:-1;background:repeating-radial-gradient(circle,transparent 0 22px,rgba(255,255,255,.07) 23px 24px)}
+.aff-art .medaille{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%) rotate(-6deg);width:44%;aspect-ratio:1;border-radius:30%;display:grid;place-items:center;background:var(--a);color:var(--c);box-shadow:0 0 0 8px color-mix(in srgb,var(--a) 22%,transparent),0 22px 40px -14px rgba(0,0,0,.6);transition:transform .5s cubic-bezier(.3,1.4,.4,1)}
+.aff-art .medaille .ic{width:56%;height:56%;stroke-width:1.6}
+.aff-art .sticker{position:absolute;width:15%;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:#fff;color:var(--c);box-shadow:0 8px 16px -8px rgba(0,0,0,.6);transition:transform .5s}
+.aff-art .sticker .ic{width:58%;height:58%;stroke-width:2}
+.aff-art .s0{left:12%;top:16%;transform:rotate(-14deg)}.aff-art .s1{right:12%;top:22%;transform:rotate(12deg);background:var(--cit)}.aff-art .s2{right:18%;top:54%;transform:rotate(-8deg);width:11%}
+.aff-art .aa-haut{position:absolute;left:14px;right:14px;top:12px;display:flex;justify-content:space-between;font:900 .6rem/1 var(--te);letter-spacing:.18em;text-transform:uppercase;font-style:normal}
+.aff-art .aa-haut i{font-style:normal;opacity:.9}
+.aff-art .aa-titre{position:absolute;left:14px;right:14px;bottom:34px;font:900 clamp(1.5rem,2.3vw,2.1rem)/.9 var(--tc);text-transform:uppercase;letter-spacing:.005em;text-shadow:0 3px 0 color-mix(in srgb,var(--a) 50%,transparent)}
+.aff-art .aa-bas{position:absolute;left:14px;bottom:13px;font:700 .58rem/1 var(--te);letter-spacing:.16em;text-transform:uppercase;opacity:.78}
+.poster:hover .aff-art .medaille{transform:translate(-50%,-52%) rotate(4deg) scale(1.06)}
+.poster:hover .aff-art .s0{transform:rotate(6deg) translateY(-4px)}.poster:hover .aff-art .s1{transform:rotate(-8deg) translateY(-4px)}
+.tete-col .tc-affiche{position:relative;aspect-ratio:3/4;border-radius:22px;overflow:hidden;box-shadow:0 26px 50px -20px rgba(0,0,0,.6)}
+.tete-col .tc-affiche .aff-art .aa-titre{font-size:2.3rem}
+.tete h1,.tc-texte h1{text-transform:none;font:900 clamp(2rem,4.4vw,3.4rem)/1 var(--t);letter-spacing:-.025em}
+/* Les six tuiles-logos : un grand symbole, le nom, des documents qui défilent dedans */
+.tl{aspect-ratio:16/11;background:linear-gradient(160deg,var(--b,#1B4D40),var(--c,#0E2E28));--a:#6AFFAF;--b:#1B4D40;--c:#0E2E28;color:#fff;padding:0}
+.tl.v1{--a:#B86EFF;--b:#5B1D95;--c:#1f0933}.tl.v2{--a:#6AFFAF;--b:#3d1a63;--c:#170926}.tl.v3{--a:#FFFA66;--b:#1B4D40;--c:#0A211C}
+.tl .defile{position:absolute;inset:0;z-index:-2;display:flex;gap:8px;align-items:center;width:max-content;animation:defile 38s linear infinite;opacity:.32;filter:saturate(.7)}
+.tl .defile img{height:76%;aspect-ratio:3/4;object-fit:cover;border-radius:6px}
+.tl:nth-child(2n) .defile{animation-direction:reverse;animation-duration:44s}
+@keyframes defile{to{transform:translateX(-50%)}}
+.tl::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(circle at 50% 45%,color-mix(in srgb,var(--c) 30%,transparent),color-mix(in srgb,var(--c) 88%,transparent) 75%)}
+.tl .tl-logo{display:flex;flex-direction:column;align-items:center;gap:8px}
+.tl .tl-logo .ic{width:clamp(34px,3.6vw,52px);height:clamp(34px,3.6vw,52px);padding:clamp(8px,.9vw,12px);box-sizing:content-box;border-radius:30%;background:var(--a);color:var(--c);stroke-width:1.7;box-shadow:0 0 0 6px color-mix(in srgb,var(--a) 20%,transparent),0 14px 24px -10px rgba(0,0,0,.6);transition:transform .45s cubic-bezier(.3,1.5,.4,1)}
+.tl b{position:relative;font:900 clamp(.95rem,1.35vw,1.25rem)/1 var(--t);text-transform:none;letter-spacing:-.01em;color:#fff}
+.tl b::before{content:attr(data-t);position:absolute;left:3px;top:3px;z-index:-1;color:transparent;background:radial-gradient(circle,var(--a) 1px,transparent 1.4px) 0 0/4px 4px;-webkit-background-clip:text;background-clip:text}
+.tl:hover .tl-logo .ic{transform:rotate(-8deg) scale(1.1)}
+.tl:hover .defile{opacity:.6}
+.tl:hover,.tl:focus-visible{box-shadow:0 0 0 3px var(--a),0 24px 32px -14px rgba(0,0,0,.6)}
+/* Le monde Charte graphique */
+.tete-pap{width:150px;flex:none;aspect-ratio:840/770}
+.logos4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:20px}
+.lg{margin:0;padding:28px;border-radius:24px;display:flex;flex-direction:column;align-items:center;gap:14px;border:1px solid var(--bord)}
+.lg img{width:70%;aspect-ratio:840/770}.lg figcaption{font-weight:700;font-size:.85rem}
+.lg.menthe.clair{background:#F3FBF6;color:#0E2E28}.lg.menthe.sombre{background:#0E2E28;color:#E6FFF1}.lg.mauve.clair{background:#F8F3FE;color:#330F4E}.lg.mauve.sombre{background:#330F4E;color:#F1E3FF}
+.nuancier{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px;margin-top:20px}
+.nuance{text-align:left;padding:12px;border-radius:20px;background:var(--carte);border:1px solid var(--bord);display:flex;flex-direction:column;gap:4px;cursor:copy;transition:transform .25s}
+.nuance:hover{transform:translateY(-3px)}
+.nuance .pastille{height:84px;border-radius:14px;background:var(--c);margin-bottom:8px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
+.nuance code{font:700 .8rem ui-monospace,monospace;color:var(--doux)}.nuance small{color:var(--doux);font-size:.8rem;line-height:1.35}
+.nuance.copie code::after{content:" · copié";color:var(--acc2)}
+.typo{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:14px;margin-top:20px}
+.ty{padding:22px;border-radius:24px;background:var(--plein);color:var(--sur-plein)}
+.ty small{display:block;opacity:.75;font-size:.78rem;margin-bottom:12px}
+.ty p{margin:0}.ty.std p{font:800 1.7rem/1.1 var(--t)}.ty.cond p{font:900 3.4rem/.9 var(--tc);text-transform:uppercase}.ty.ext p{font:900 1rem/1.2 var(--te);letter-spacing:.16em;text-transform:uppercase}
+.icones{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:12px;margin-top:20px}
+.icones span{display:flex;flex-direction:column;align-items:center;gap:8px;padding:16px 8px;border-radius:18px;background:var(--carte);border:1px solid var(--bord)}
+.icones .ic{width:30px;height:30px;color:var(--acc)}.icones small{font-size:.72rem;color:var(--doux)}
+@media (max-width:760px){
+ .logos4,.typo{grid-template-columns:1fr 1fr}.typo .std{grid-column:1/-1}
+ .tl{aspect-ratio:1/1}
+ .tl b{font-size:.82rem}
+ #visio .titre b{font-size:.95rem}
+ .menu-cp .deroule{display:none}
+}
+@media (prefers-reduced-motion:reduce){.tl .defile{animation:none}}
+/* Les grands titres : police des titres (site public : Figtree ExtraBold, SIL OFL ; site privé : la police d'origine) */
+@font-face{font-family:"Police des titres";src:url(polices/titres.woff2) format("woff2");font-weight:800 900;font-display:swap}
+:root{--tg:"Police des titres","Police du site",system-ui,sans-serif}
+.diap h2,.tete h1,.tc-texte h1,.intro b,.ty.std p,.titre,.tl b,#visio .titre b{font-family:var(--tg)}
+
+/* ==================== Interface 4, deuxième passe (retours du 4 décembre au soir) ==================== */
+/* Le papillon arrondi */
+.papillon .aile path{fill:var(--neon)}.papillon .oeil,.papillon .bout,.papillon .corps{fill:var(--encre)}
+.papillon .ant{fill:none!important;stroke:var(--encre);stroke-width:5;stroke-linecap:round}
+[data-mode=sombre] .papillon .oeil,[data-mode=sombre] .papillon .bout,[data-mode=sombre] .papillon .corps{fill:#0E2E28}
+[data-mode=sombre][data-pal=mauve] .papillon .oeil,[data-mode=sombre][data-pal=mauve] .papillon .bout,[data-mode=sombre][data-pal=mauve] .papillon .corps{fill:#330F4E}
+[data-mode=sombre] .papillon .ant{stroke:var(--neon)}
+.marque .pap{width:46px;height:37px}
+.intro .pap,.tete-pap,.tc-pap{aspect-ratio:200/160}
+.intro .papillon .ant,.intro .papillon .bout{stroke:var(--sur-plein)}.intro .papillon .bout{fill:var(--sur-plein)}
+/* Les affiches : titre sans ombre */
+.aff-art .aa-titre{text-shadow:none}
+/* Les six tuiles, au format du portfolio (16/9) : un logo au centre, un zoom au survol, des petits points */
+.tuiles{gap:16px}
+.tl{aspect-ratio:16/9;border-radius:14px;box-shadow:0 0 0 1px rgba(255,255,255,.12),0 14px 22px -12px rgba(0,0,0,.6)}
+.tl::after{content:none}
+.tl .trame{-webkit-mask-image:radial-gradient(circle at 50% 50%,#000 20%,transparent 75%);mask-image:radial-gradient(circle at 50% 50%,#000 20%,transparent 75%);background-size:7px 7px;opacity:.7;transition:opacity .3s,background-size .5s}
+.tl .tl-logo{gap:7px;transition:transform .45s cubic-bezier(.3,1.4,.4,1)}
+.tl .tl-logo .ic{width:clamp(26px,2.5vw,38px);height:clamp(26px,2.5vw,38px);padding:clamp(7px,.75vw,10px)}
+.tl b::before{content:none}
+.tl b{font-size:clamp(.88rem,1.15vw,1.1rem)}
+.tl:hover,.tl:focus-visible{transform:scale(1.04)}
+.tl:hover .tl-logo{transform:scale(1.12)}
+.tl:hover .trame{opacity:1;background-size:6px 6px}
+.tl:hover .tl-logo .ic{transform:none}
+/* Les grilles d'affiches, centrées */
+.grille-posters{justify-content:center}
+/* L'en-tête des collections et playlists : le logo et le nom au milieu, un mur qui défile derrière */
+.tc-tete{--a:#6AFFAF;--b:#1B4D40;--c:#0E2E28;position:relative;overflow:hidden;isolation:isolate;border-radius:32px;min-height:clamp(380px,38vw,500px);display:flex;align-items:center;justify-content:center;margin-top:24px;background:linear-gradient(160deg,var(--b),var(--c));color:#fff;box-shadow:0 30px 60px -30px rgba(0,0,0,.6)}
+.tc-tete.v1{--a:#B86EFF;--b:#5B1D95;--c:#1f0933}.tc-tete.v2{--a:#6AFFAF;--b:#3d1a63;--c:#170926}.tc-tete.v3{--a:#FFFA66;--b:#1B4D40;--c:#0A211C}
+.tc-tete .mur{position:absolute;inset:-12% -6%;display:flex;flex-direction:column;justify-content:center;gap:18px;transform:rotate(-6deg);z-index:-2}
+.tc-tete .mur-in{display:flex;gap:18px;width:max-content;animation:defile 70s linear infinite}
+.tc-tete .mur-in.inv{animation-direction:reverse;animation-duration:85s}
+.tc-tete .mur-a{position:relative;flex:none;width:clamp(120px,11vw,170px);aspect-ratio:3/4;border-radius:14px;overflow:hidden;box-shadow:0 12px 22px -10px rgba(0,0,0,.6)}
+.tc-tete .mur-a img{width:100%;height:100%;object-fit:cover;display:block}
+.tc-tete .tc-voile{position:absolute;inset:0;z-index:-1;background:radial-gradient(62% 72% at 50% 50%,color-mix(in srgb,var(--c) 94%,transparent),color-mix(in srgb,var(--c) 62%,transparent) 62%,color-mix(in srgb,var(--c) 25%,transparent))}
+.tc-centre{position:relative;text-align:center;padding:36px 24px;max-width:760px;display:flex;flex-direction:column;align-items:center}
+.tc-logo{display:grid;place-items:center;width:clamp(78px,7vw,104px);aspect-ratio:1;border-radius:30%;background:var(--a);color:var(--c);box-shadow:0 0 0 10px color-mix(in srgb,var(--a) 20%,transparent),0 20px 40px -14px rgba(0,0,0,.6);margin-bottom:18px;animation:flotte 5s ease-in-out infinite}
+.tc-logo .ic{width:56%;height:56%;stroke-width:1.6}
+.tc-pap{width:clamp(110px,10vw,150px);margin-bottom:14px}
+.tc-tete .papillon .oeil,.tc-tete .papillon .bout,.tc-tete .papillon .corps{fill:var(--c)}.tc-tete .papillon .ant{stroke:var(--a)}
+@keyframes flotte{50%{transform:translateY(-6px) rotate(-3deg)}}
+.tc-centre .etiq{background:var(--a);color:var(--c)}
+.tc-centre h1{margin:14px 0 10px;font:900 clamp(2.2rem,5vw,4.2rem)/1 var(--tg);letter-spacing:-.025em;color:#fff}
+.tc-centre p{margin:0 0 20px;font-size:1.05rem;line-height:1.5;color:rgba(255,255,255,.84)}
+.tc-centre .tc-chiffres{justify-content:center;margin-top:0}
+.tc-centre .tc-chiffres span{background:rgba(255,255,255,.12);color:#fff;text-transform:none;letter-spacing:0;font:700 .85rem var(--t)}
+.tc-centre .bascule-cp{margin:0;background:rgba(255,255,255,.1)}
+.tc-centre .bascule-cp a{color:#fff;display:flex;align-items:center;gap:8px}
+.tc-centre .bascule-cp a.on{background:#fff;color:var(--c)}
+/* Le carrousel : un vrai fond composé, teinté par la couleur du dossier */
+.diap{background:linear-gradient(120deg,#0E2E28,#1B4D40)}
+.diap[data-teinte=violet]{background:linear-gradient(120deg,#1f0933,#5B1D95)}
+.diap .art-mur{position:absolute;right:-4%;top:-30%;bottom:-30%;width:70%;z-index:-3;overflow:hidden;transform:rotate(-8deg)}
+.diap .am-in{display:flex;flex-wrap:wrap;gap:14px;width:120%;animation:monte 40s linear infinite}
+.diap .am-in img{width:calc(20% - 12px);aspect-ratio:3/4;object-fit:cover;border-radius:10px;opacity:.55;box-shadow:0 10px 20px -10px rgba(0,0,0,.6)}
+@keyframes monte{to{transform:translateY(-40%)}}
+.diap .art-trame{position:absolute;inset:0;z-index:-2;background-image:radial-gradient(circle,rgba(255,255,255,.2) 1.1px,transparent 1.5px);background-size:10px 10px;-webkit-mask-image:linear-gradient(100deg,transparent 30%,#000 70%);mask-image:linear-gradient(100deg,transparent 30%,#000 70%)}
+.diap .art-ic{position:absolute;left:34%;bottom:-18%;width:38%;aspect-ratio:1;z-index:-2;color:var(--tt);opacity:.14}
+.diap .art-ic .ic{width:100%;height:100%;stroke-width:1.2}
+@media (prefers-reduced-motion:reduce){.diap .am-in,.tc-tete .mur-in,.tc-logo{animation:none}}
+/* La visionneuse : un bloc d'icône, le titre et une ligne de détails */
+#visio .haut{align-items:center;gap:14px;padding:10px 12px 10px 14px}
+#visio .v-ic{flex:none;width:44px;height:44px;border-radius:13px;display:grid;place-items:center;background:var(--neon);color:#0E2E28}
+[data-pal=mauve] #visio .v-ic{color:#330F4E}
+#visio .v-ic .ic{width:24px;height:24px;stroke-width:1.9}
+#visio .titre{gap:2px}
+#visio .titre b{display:block;font:800 1.05rem/1.25 var(--tg);letter-spacing:-.01em;text-transform:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#visio .titre small{padding-left:0;font:500 .8rem/1.25 var(--t);color:rgba(255,255,255,.62)}
+/* Le monde Charte graphique : le papillon arrondi en quatre versions */
+.lg-pap{width:62%;aspect-ratio:200/160}
+.lg.menthe .papillon .aile path{fill:#6AFFAF}.lg.mauve .papillon .aile path{fill:#B86EFF}
+.lg.menthe.clair .papillon :is(.oeil,.bout,.corps){fill:#0E2E28}.lg.menthe.clair .papillon .ant{stroke:#0E2E28}
+.lg.mauve.clair .papillon :is(.oeil,.bout,.corps){fill:#330F4E}.lg.mauve.clair .papillon .ant{stroke:#330F4E}
+.lg.menthe.sombre .papillon :is(.oeil,.bout,.corps){fill:#E6FFF1}.lg.menthe.sombre .papillon .ant{stroke:#E6FFF1}
+.lg.mauve.sombre .papillon :is(.oeil,.bout,.corps){fill:#F1E3FF}.lg.mauve.sombre .papillon .ant{stroke:#F1E3FF}
+@media (max-width:760px){.tc-tete{min-height:420px;border-radius:24px}.tl{aspect-ratio:16/10}.tl b{font-size:.78rem}.diap .art-mur{width:100%;right:-30%}}
+@media (min-width:761px){.grille-posters{grid-template-columns:repeat(auto-fit,minmax(220px,250px))}}
+/* Corrections après vérification à l'écran */
+.tc-tete .tc-voile{background:radial-gradient(58% 70% at 50% 50%,color-mix(in srgb,var(--c) 97%,transparent),color-mix(in srgb,var(--c) 80%,transparent) 55%,color-mix(in srgb,var(--c) 45%,transparent))}
+.tc-tete .papillon .oeil,.tc-tete .papillon .bout,.tc-tete .papillon .corps{fill:#0E2E28}
+.tc-tete .papillon .ant{stroke:#6AFFAF}
+[data-pal=mauve] .tc-tete .papillon .oeil,[data-pal=mauve] .tc-tete .papillon .bout,[data-pal=mauve] .tc-tete .papillon .corps{fill:#330F4E}
+[data-pal=mauve] .tc-tete .papillon .ant{stroke:#B86EFF}
+.aff-art .aa-titre{hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word}
+.diap[data-teinte=vert] .aff-art{--a:#6AFFAF;--b:#1B4D40;--c:#0E2E28}
+.diap[data-teinte=violet] .aff-art{--a:#B86EFF;--b:#5B1D95;--c:#1f0933}
+.aff-art .aa-titre{hyphens:manual;-webkit-hyphens:manual;font-size:clamp(1.25rem,1.9vw,1.85rem)}
+@media (max-width:760px){
+ .diap .u-carte{height:auto;width:34%;top:16px;right:16px;transform:rotate(3deg)}
+ .diap .u-carte .aff-art .aa-titre{font-size:.82rem;bottom:20px;left:9px;right:9px}
+ .diap .u-carte .aff-art .aa-haut{font-size:.42rem;left:9px;right:9px;top:8px}
+ .diap .u-carte .aff-art .aa-bas{display:none}
+ .diap .u-carte .aff-art .sticker{display:none}
+ .aff-art .aa-titre{font-size:1.15rem}
+}
