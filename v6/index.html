@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="fr" data-pal="menthe" data-mode="clair">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>L'IA, miroir de l'incommunication · Thèse CIFRE de Guilhem Mesnier</title>
+<meta property="og:type" content="website">
+<meta property="og:title" content="L'IA, miroir de l'incommunication · Thèse CIFRE de Guilhem Mesnier">
+<meta property="og:description" content="Le site de travail du projet de thèse : fiches de lecture, bibliographie, planning et dossiers partagés.">
+<meta property="og:image" content="https://guilhem-mesnier.github.io/these-guilhem-mesnier/apercu-partage.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#F3FBF6">
+<link rel="icon" type="image/svg+xml" href="kit/logo/symbole-menthe-clair.svg">
+<link rel="apple-touch-icon" href="apercu-partage.png">
+<link rel="stylesheet" href="these.css?v=202612112201">
+<script>(function(){try{var p=localStorage.getItem("th-pal"),m=localStorage.getItem("th-mode");if(!m)m=matchMedia("(prefers-color-scheme: dark)").matches?"sombre":"clair";if(p)document.documentElement.dataset.pal=p;document.documentElement.dataset.mode=m}catch(e){}})()</script>
+</head>
+<body>
+<div class="intro" id="intro" hidden aria-hidden="true"><span class="pap" data-pap></span><b>L'IA, miroir de l'incommunication</b><small>Thèse CIFRE · Guilhem Mesnier</small></div>
+<header class="barre" id="barre">
+  <a class="marque" href="#/" aria-label="Accueil"><span class="logo pap" data-pap></span><span><small>Thèse CIFRE</small><b>Guilhem Mesnier</b></span></a>
+  <nav class="nav" id="nav" aria-label="Navigation principale"></nav>
+  <div class="regl">
+    <button class="rond" id="ouvrir-cherche" aria-label="Chercher" title="Chercher"><svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.3"/><path d="m20 20-4.6-4.6"/></svg></button>
+    <div class="pal" role="group" aria-label="Palette"><button data-pal="menthe" title="Palette menthe" aria-label="Palette menthe"></button><button data-pal="mauve" title="Palette mauve" aria-label="Palette mauve"></button></div>
+    <button class="rond mode" id="mode" title="Mode clair ou sombre" aria-label="Changer de mode"><svg class="soleil" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.4"/><path d="M12 2.4v2.3M12 19.3v2.3M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.4 12h2.3M19.3 12h2.3M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg><svg class="lune" viewBox="0 0 24 24"><path d="M20 14.6A8.4 8.4 0 1 1 9.4 4a6.7 6.7 0 0 0 10.6 10.6z"/></svg></button>
+  </div>
+</header>
+<nav class="onglets" id="onglets" aria-label="Navigation"></nav>
+<main id="app"></main>
+<div class="cherche" id="cherche" hidden>
+  <div class="ch-boite" role="dialog" aria-label="Chercher dans la thèse">
+    <label class="ch-champ"><svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.3"/><path d="m20 20-4.6-4.6"/></svg><input id="q" type="search" placeholder="Un document, un auteur, un mot…" autocomplete="off" enterkeyhint="search"><button class="x" id="fermer-cherche" type="button" aria-label="Fermer">✕</button></label>
+    <div class="ch-res" id="ch-res"></div>
+  </div>
+</div>
+<div id="visio" role="dialog" aria-modal="true" aria-label="Le document en grand" hidden>
+  <div class="voile"></div>
+  <div class="fenetre">
+    <div class="haut"><span class="v-ic" id="v-ic"></span><div class="titre"><b id="v-t"></b><small id="v-meta"></small></div>
+      <div class="zoom"><button class="ajuste" data-fit="largeur" title="Le document prend toute la largeur"><svg viewBox="0 0 24 24"><path d="M3 12h18M7 8l-4 4 4 4M17 8l4 4-4 4"/></svg><span class="l">Ajuster à la largeur</span><span class="c">Largeur</span></button><button class="ajuste" data-fit="hauteur" title="La page tient entière dans la hauteur"><svg viewBox="0 0 24 24"><path d="M12 3v18M8 7l4-4 4 4M8 17l4 4 4-4"/></svg><span class="l">Ajuster à la hauteur</span><span class="c">Hauteur</span></button><button class="rd" data-z="-1" aria-label="Réduire">−</button><span class="zv">100 %</span><button class="rd" data-z="1" aria-label="Agrandir">+</button></div>
+      <a id="v-tel" class="rd" download title="Télécharger le PDF" aria-label="Télécharger le PDF"><svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></a>
+      <button class="rd plein-ecran" aria-label="Plein écran" title="Plein écran"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+      <button class="rd x" id="v-x" aria-label="Fermer"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <div class="miniatures"></div>
+    <div class="scene"><img alt=""><div class="film"></div></div>
+    <button class="rd fl g" aria-label="Page précédente"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>
+    <button class="rd fl d" aria-label="Page suivante"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>
+  </div>
+</div>
+<footer class="pied"><div><b>L'IA, miroir de l'incommunication</b><span>Espace de travail de la thèse CIFRE de Guilhem Mesnier · documents partagés avec M. Éric Dacheux, Laboratoire Communication et Sociétés, Université Clermont Auvergne. Ne pas diffuser.</span><span id="fait"></span></div><nav><a href="#/collections">Collections</a><a href="#/tout">Documents</a><a href="#/agenda">Agenda</a><a href="#/projet">Le projet</a><a href="#/mentions">Mentions légales</a></nav></footer>
+<script src="donnees.js?v=202612112201"></script>
+<script src="these.js?v=202612112201"></script>
+</body>
+</html>

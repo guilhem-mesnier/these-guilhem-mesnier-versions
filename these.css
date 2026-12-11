@@ -774,3 +774,14 @@ html.fige,html.fige body{overflow:hidden}
 /* 7 décembre 2026 : la barre ne passe jamais sur deux lignes (iPad) */
 .nav a{white-space:nowrap}
 @media (max-width:1240px){.nav a span{display:none}.nav a{padding:0 10px}}
+
+/* Charte graphique : symboles, kit, dessins et éléments des dossiers de presse (11 décembre 2026) */
+.kits{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:14px;margin-top:20px}
+.kits.grands{grid-template-columns:repeat(auto-fill,minmax(170px,1fr))}
+.kits figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:10px;padding:18px 10px 14px;border-radius:20px;background:var(--carte);border:1px solid var(--bord)}
+.kits img{width:72px;height:72px;object-fit:contain}.kits.grands img{width:128px;height:128px}.kits.ronds img{width:64px;height:64px}
+.kits figcaption,.presse figcaption{font-size:.78rem;color:var(--doux);text-align:center}
+.presse{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;margin-top:20px}
+.presse figure{margin:0;display:flex;flex-direction:column;gap:10px;padding:14px;border-radius:20px;background:var(--carte);border:1px solid var(--bord)}
+.presse img{width:100%;height:170px;object-fit:contain;border-radius:12px}
+@media (max-width:640px){.kits{grid-template-columns:repeat(3,1fr)}.kits.grands{grid-template-columns:repeat(2,1fr)}.presse{grid-template-columns:1fr}}
