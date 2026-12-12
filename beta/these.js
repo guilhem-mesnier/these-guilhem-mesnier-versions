@@ -36,9 +36,25 @@ const IC={
  dossier:'<path d="M3.4 7a1 1 0 0 1 1-1h4.7l2 2.1h8.5a1 1 0 0 1 1 1V19a1 1 0 0 1-1 1h-15.2a1 1 0 0 1-1-1z"/>',
  etoile:'<path d="M12 3.4l2.5 5.3 5.8.7-4.3 4 1.1 5.7L12 16.3l-5.1 2.8 1.1-5.7-4.3-4 5.8-.7z"/>',
  fleche:'<path d="M5 12h14M13 6l6 6-6 6"/>'};
-const ico=(n,cls)=>`<svg class="ic ${cls||""}" viewBox="0 0 24 24" aria-hidden="true">${IC[n]||IC.dossier}</svg>`;
+/* Bibliothèque graphique Lovable de la thèse (12 décembre 2026) : kit/lib.js, en script classique (marche aussi depuis le Finder).
+   Les couleurs sont des variables CSS (--lv-…) qui suivent la palette ; le mode choisit la version claire ou sombre. */
+const LIBK=()=>(window.LIB||{})[R.dataset.mode==="sombre"?"s":"c"]||{};
+const LV=(k,cls)=>{const s=LIBK()[k];return s?`<span class="lv ${cls||""}" data-l="${k}" aria-hidden="true">${s}</span>`:""};
+const ICLV={maison:"i/accueil",collections:"i/collections",documents:"i/documents",agenda:"i/agenda",palette:"i/palette",etoile:"i/favori",
+ projet:"p/cadre/these-cifre",horloge:"p/suivi/horloge",livre:"p/lire-et-ecrire/livre-ouvert",livres:"p/lire-et-ecrire/pile-de-livres",toque:"p/cadre/toque",
+ groupe:"p/terrain/equipe",boussole:"p/penser/methode",plume:"p/lire-et-ecrire/plume",micro:"p/terrain/micro",bulles:"p/sujet-de-la-these/echange-humain-ia",
+ ampoule:"p/penser/idee",dossier:"p/suivi/dossier"};
+const ico=(n,cls)=>ICLV[n]&&LIBK()[ICLV[n]]?LV(ICLV[n],"ic "+(cls||"")):`<svg class="ic ${cls||""}" viewBox="0 0 24 24" aria-hidden="true">${IC[n]||IC.dossier}</svg>`;
+/* Les mots de la thèse : une frise de stickers sur l'accueil */
+const MOTS=[["sujet-de-la-these/echange-humain-ia","L'échange humain IA"],["sujet-de-la-these/malentendu","Le malentendu"],["sujet-de-la-these/miroir-bulle","Le miroir"],["sujet-de-la-these/etre-compris","Être compris"],["sujet-de-la-these/formuler","Formuler"],["sujet-de-la-these/deleguer","Déléguer"],["sujet-de-la-these/superviser","Superviser"],["sujet-de-la-these/verifier","Vérifier"],["terrain/entretien","L'entretien"],["terrain/observation","L'observation"],["penser/hypothese","L'hypothèse"],["penser/problematique","La problématique"],["lire-et-ecrire/fiche-de-lecture","La fiche de lecture"],["cadre/these-cifre","La thèse CIFRE"],["cadre/ethique-donnees","L'éthique"],["suivi/planning","Le planning"]];
+const STK=["carre-citron","carre-neon","cercle-pale"];
+function frise(){const it=MOTS.map(([k,l],i)=>`<figure class="mot">${LV("k/sticker-"+k.split("/")[1]+"-"+STK[i%3],"mot-st")||LV("p/"+k,"mot-st")}<figcaption>${l}</figcaption></figure>`).join("");
+ return `<section class="mots-frise apparait" aria-label="Les mots de la thèse"><p class="kick">Les mots de la thèse</p><div class="mf-piste"><div class="mf-ruban">${it}${it}</div></div></section>`}
+/* Le pictogramme de chaque collection (bibliothèque de la thèse) */
+const COLLV={pilotage:"p/suivi/planning",lecture:"p/lire-et-ecrire/fiche-de-lecture",biblio:"p/lire-et-ecrire/bibliographie",cifre:"p/cadre/these-cifre",personnes:"p/terrain/equipe",guides:"p/penser/methode",article:"p/lire-et-ecrire/article-scientifique",enquete:"p/terrain/entretien",appels:"p/suivi/visioconference",brainstorming:"p/penser/brainstorming"};
 const ICK={pilotage:"horloge",lecture:"livre",biblio:"livres",cifre:"toque",personnes:"groupe",guides:"boussole",article:"plume",enquete:"micro",appels:"bulles",brainstorming:"ampoule",charte:"palette"};
 const icc=id=>ICK[id]||"dossier";
+const ICCLV={pilotage:"p/suivi/planning",lecture:"p/lire-et-ecrire/fiche-de-lecture",biblio:"p/lire-et-ecrire/bibliographie",cifre:"p/cadre/these-cifre",personnes:"p/terrain/equipe",guides:"p/penser/methode",article:"p/lire-et-ecrire/article-scientifique",enquete:"p/terrain/entretien",appels:"p/suivi/visioconference",brainstorming:"p/penser/brainstorming",charte:"i/palette"};
 /* Le papillon de la thèse (symbole vectoriel retenu dans le kit Lovable), ailes séparées pour l'animation */
 const AILE=`<path d="M106 60C110 31 138 10 166 12c24 2 33 25 28 48-5 23-27 33-56 33h-30z"/><path d="M108 93c24-1 52 9 57 28 5 19-10 33-28 31-19-2-29-21-29-39z"/><circle class="oeil" cx="153" cy="54" r="18"/><path class="ant" d="M101 68c-1-17 4-35 11-45"/><circle class="bout" cx="113" cy="20" r="5.5"/>`;
 const PAP=`<svg class="papillon" viewBox="0 0 200 160" aria-hidden="true"><g class="aile g"><g transform="translate(200 0) scale(-1 1)">${AILE}</g></g><g class="aile d"><g>${AILE}</g></g><rect class="corps" x="94.5" y="64" width="11" height="74" rx="5.5"/></svg>`;
@@ -57,6 +73,7 @@ const pic=(n,cls)=>kit("pictos/"+n,cls);
 const des=(n,cls)=>kit("dessins/"+n,cls);
 function majImages(){
  $$("img.kit[data-k]").forEach(i=>i.src=src(i.dataset.k));
+ $$(".lv[data-l]").forEach(s=>{const v=LIBK()[s.dataset.l];if(v)s.innerHTML=v});
  $$("img.pic[data-p]").forEach(i=>i.src=picSrc(i.dataset.p));$$("img.prs[data-n]").forEach(i=>i.src=prsSrc(i.dataset.n));
  {const m=R.dataset.pal==="mauve",a=m?"#B86EFF":"#6AFFAF",n=m?"#330F4E":"#0E2E28";
   const w=AILE.replace('class="oeil"',`fill="${n}"`).replace('class="ant"',`fill="none" stroke="${n}" stroke-width="5" stroke-linecap="round"`).replace('class="bout"',`fill="${n}"`);
@@ -155,7 +172,7 @@ function accueil(){
  const proch=DATA.agenda.filter(a=>a.date>=AUJ).slice(0,4);
  const n=actuels.length,p=actuels.reduce((s,d)=>s+d.pages,0),fiches=actuels.filter(d=>d.c==="lecture").length;
  return `<h1 class="cache">L'IA, miroir de l'incommunication · Thèse CIFRE de Guilhem Mesnier</h1>
- ${heros()}${tuiles()}
+ ${heros()}${tuiles()}${frise()}
  <div class="chiffres apparait">
   <div class="chiffre">${des("livre-ouvert-grand")}<div><b>${n}</b><span>documents à jour</span></div></div>
   <div class="chiffre">${des("pile-de-livres")}<div><b>${p}</b><span>pages en tout</span></div></div>
@@ -215,13 +232,13 @@ function collectionsEtPlaylists(onglet){const pl=onglet==="playlists";
 
 function murTete(items,ic,etiq,titre,texte,bas,cls){const m=[...items,...items].join("");
  return `<section class="tc-tete apparait ${cls||""}"><div class="mur" aria-hidden="true"><div class="mur-in">${m}</div><div class="mur-in inv">${m}</div></div><div class="tc-voile"></div>
-  <div class="tc-centre">${ic?`<span class="tc-logo">${ico(ic)}</span>`:`<span class="tc-pap">${PAP}</span>`}<span class="etiq">${etiq}</span><h1>${titre}</h1>${texte?`<p>${texte}</p>`:""}${bas||""}</div></section>`}
+  <div class="tc-centre">${ic?`<span class="tc-logo">${ic.includes("/")?LV(ic,"ic"):ico(ic)}</span>`:`<span class="tc-pap">${PAP}</span>`}<span class="etiq">${etiq}</span><h1>${titre}</h1>${texte?`<p>${texte}</p>`:""}${bas||""}</div></section>`}
 const couv=d=>`<span class="mur-a"><img src="a/${d.id}.webp" alt="" decoding="async"></span>`;
 function enTete(aff,etiq,titre,texte,chiffres,dessin){return `<div class="tete-col apparait"><div class="tc-affiche">${aff}</div><div class="tc-texte"><span class="etiq">${etiq}</span><h1>${titre}</h1><p>${texte}</p><div class="tc-chiffres">${chiffres}</div></div>${dessin?des(dessin,"tc-des"):""}</div>`}
 function collection(id){const c=col(id);if(!c)return accueil();
  const l=actuels.filter(d=>d.c===id),anc=docs.filter(d=>d.c===id&&d.ancienne),i=DATA.cols.indexOf(c),pages=l.reduce((s,d)=>s+d.pages,0);
  const tous=docs.filter(d=>d.c===id),mur=(tous.length?tous:actuels).slice(0,12).map(couv);
- return `${murTete(mur,icc(c.id),`Collection ${ord(i+1)} sur ${ord(DATA.cols.length)}`,e(c.t),e(c.d),`<div class="tc-chiffres"><span>${l.length?nb(l.length,"document"):"À venir"}</span>${pages?`<span>${nb(pages,"page")}</span>`:""}${anc.length?`<span>${nb(anc.length,"version")} précédente${anc.length>1?"s":""}</span>`:""}${l[0]?`<span>mis à jour le ${dateFr(l[0].date)}</span>`:""}</div>`,VARS[i%4])}
+ return `${murTete(mur,ICCLV[c.id]||icc(c.id),`Collection ${ord(i+1)} sur ${ord(DATA.cols.length)}`,e(c.t),e(c.d),`<div class="tc-chiffres"><span>${l.length?nb(l.length,"document"):"À venir"}</span>${pages?`<span>${nb(pages,"page")}</span>`:""}${anc.length?`<span>${nb(anc.length,"version")} précédente${anc.length>1?"s":""}</span>`:""}${l[0]?`<span>mis à jour le ${dateFr(l[0].date)}</span>`:""}</div>`,VARS[i%4])}
  <section class="rang">${l.length?`<div class="grille">${l.map(carte).join("")}</div>`:`<div class="vide">${des(ck(c.id)[1])}<div><b>À venir.</b><br>${e(c.bientot||"Cette collection se remplira bientôt.")}</div></div>`}
  ${anc.length?`<details class="anciennes"><summary>Les versions précédentes (${anc.length})</summary><div class="grille">${anc.map(carte).join("")}</div></details>`:""}</section>
  ${rangee("Les autres collections",DATA.cols.filter(x=>x.id!==id).map(posterCol).join(""),{kick:"Continuer",cls:"posters",lien:["#/collections","Tout voir"]})}`}
@@ -332,12 +349,20 @@ let guet=null;function apparition(){const el=$$(".apparait",app);if(!("Intersect
 
 /* ---------- Le monde Charte graphique ---------- */
 const PICS=[["papillon-menthe","Papillon"],["miroir","Miroir"],["loupe","Loupe"],["horloge","Horloge"],["euro","Euro"],["bouclier","Bouclier"],["etoile","Étoile"],["etincelles","Étincelles"],["etoile-fine","Étoile fine"],["puce-ia","Puce IA"],["question","Question"],["bulles","Bulles"],["personnes","Personnes"],["document","Document"],["bulle-ia","Bulle IA"],["engrenage","Engrenage"],["oeil","Œil"],["valide","Validé"],["refuse","Refusé"],["fleche-lr-double","Double flèche"],["fleche-retour","Retour"],["fleche-boucle","Boucle"],["fleche-courbe","Courbe"],["fleche-hausse","Hausse"],["fleche-cycle","Cycle"],["fleche-separer","Séparer"],["fleche-reunir","Réunir"]];
-const picSrc=n=>`picto/${n}${R.dataset.mode==="sombre"&&!n.startsWith("papillon")?"-auto":""}${R.dataset.pal==="mauve"?"-mauve":""}.webp`;
+const picSrc=n=>`picto/${n}${R.dataset.mode==="sombre"&&!n.startsWith("papillon")&&!n.startsWith("fleche")?"-auto":""}${R.dataset.pal==="mauve"?"-mauve":""}.webp`;
 const prsSrc=n=>`kit/presse/${n}-${R.dataset.pal==="mauve"?"mauve":"menthe"}.webp`;
 const KITP=[["bibliographie","Bibliographie"],["bouclier-ethique","Éthique"],["brainstorming","Brainstorming"],["bulle-de-dialogue","Dialogue"],["calendrier","Calendrier"],["citation","Citation"],["deux-bulles-qui-se-comprennent-mal","Incommunication"],["dossier","Dossier"],["entretien","Entretien"],["euro","Financement"],["fiche-de-lecture","Fiche de lecture"],["groupe","Groupe"],["horloge","Horloge"],["hypothese","Hypothèse"],["livre-ouvert","Livre ouvert"],["loupe","Loupe"],["miroir","Miroir"],["organisation","Organisation"],["personne","Personne"],["pile-de-livres","Pile de livres"],["puce-ia","Puce IA"],["question-de-recherche","Question de recherche"],["toque","Toque"],["universite","Université"]];
 const KITD=[["bouclier","Bouclier"],["bulle","Bulle"],["bulles-brisees","Bulles brisées"],["calendrier","Calendrier"],["constellation","Constellation"],["dossier","Dossier"],["etiquette-question","Étiquette question"],["euro","Euro"],["groupe","Groupe"],["guillemets","Guillemets"],["horloge","Horloge"],["livre-et-note","Livre et note"],["livre-ouvert-grand","Livre ouvert"],["livres-relies","Livres reliés"],["loupe","Loupe"],["micro","Micro"],["miroir","Miroir"],["organisation","Organisation"],["personne","Personne"],["pile-de-livres","Pile de livres"],["puce-ia","Puce IA"],["sceau-hypothese","Sceau de l'hypothèse"],["toque","Toque"],["universite","Université"]];
 const KITE=[["bandeau-surligneur-court","Surligneur court"],["bandeau-surligneur-long","Surligneur long"],["carre-penche-citron","Carré penché citron"],["carre-penche-neon","Carré penché néon"],["constellation","Constellation"],["etincelle","Étincelle"],["etiquette-point-d-interrogation","Étiquette question"],["fleche-epaisse-courbe","Flèche courbe"],["grille-de-points","Grille de points"],["pastille-1","Pastille 1"],["pastille-2","Pastille 2"],["pastille-3","Pastille 3"]];
 const PRESSE=[["titre-surligne","Titre surligné"],["question-centrale","Question centrale"],["question-fleche","Question et flèche"],["cartes-icones","Cartes à pictogramme"],["etapes-1234","Étapes numérotées"],["frise","Frise"],["annees-123","Années de la thèse"],["pastilles-123","Pastilles numérotées"],["chiffres-1234","Chiffres"],["lettres-abc","Lettres"],["etiquettes-h","Étiquettes"],["papillon","Papillon"],["petit-papillon","Petit papillon"],["loupe","Loupe"],["horloge","Horloge"],["euro","Euro"],["puce-ia","Puce IA"],["puce-ia-2","Puce IA, variante"]];
+const THEMES={"sujet-de-la-these":"Le sujet de la thèse","lire-et-ecrire":"Lire et écrire","chercher":"Chercher","penser":"Penser","terrain":"Le terrain","cadre":"Le cadre","suivi":"Le suivi"};
+function BIBLI(){const L=LIBK(),cles=Object.keys(L);if(!cles.length)return "";
+ const nom=k=>k.split("/").pop().replace(/^sticker-/,"").replace(/-/g," ");
+ const grille=(ks,cls)=>`<div class="bib ${cls||""}">${ks.map(k=>`<figure>${LV(k,"bib-lv")}<figcaption>${nom(k)}</figcaption></figure>`).join("")}</div>`;
+ let h="";
+ for(const [t,l] of Object.entries(THEMES)){const ks=cles.filter(k=>k.startsWith("p/"+t+"/"));if(ks.length)h+=`<details class="bib-fam" ${t==="sujet-de-la-these"?"open":""}><summary>${LV(ks[0],"bib-ic")}<b>${l}</b><small>${ks.length} pictogrammes</small></summary>${grille(ks)}</details>`}
+ for(const [p,l,c] of [["i/","Les pictogrammes d'interface",""],["s/","Les symboles","petits"],["f/","Les formes de fond","larges"],["k/","Les stickers",""]]){const ks=cles.filter(k=>k.startsWith(p));if(ks.length)h+=`<details class="bib-fam"><summary>${LV(ks[0],"bib-ic")}<b>${l}</b><small>${ks.length} éléments</small></summary>${grille(ks,c)}</details>`}
+ return h}
 function charte(){const PAL=[["Menthe","#6AFFAF","Couleur vive des ailes, des liens et des repères."],["Vert profond","#1B4D40","Fonds pleins et titres en mode clair."],["Vert nuit","#0E2E28","Texte et yeux du papillon."],["Menthe pâle","#E6FFF1","Fonds doux, texte sur fond sombre."],
   ["Lavande","#B86EFF","Couleur vive de la palette mauve."],["Violet","#5B1D95","Fonds pleins de la palette mauve."],["Violet nuit","#330F4E","Texte de la palette mauve."],["Lavande pâle","#F1E3FF","Fonds doux de la palette mauve."],["Citron","#FFFA66","Un point de lumière, jamais plus."]];
  const ch=docs.filter(d=>/charte/i.test(d.t));
@@ -356,6 +381,7 @@ function charte(){const PAL=[["Menthe","#6AFFAF","Couleur vive des ailes, des li
  <section class="rang apparait"><p class="kick">Les illustrations</p><h2 class="titre">Les dessins détourés</h2><div class="kits grands">${KITD.map(([n,l])=>`<figure>${des(n)}<figcaption>${l}</figcaption></figure>`).join("")}</div></section>
  <section class="rang apparait"><p class="kick">Les éléments graphiques</p><h2 class="titre">Surligneurs, étincelles et pastilles</h2><div class="kits grands">${KITE.map(([n,l])=>`<figure>${kit("deco/"+n)}<figcaption>${l}</figcaption></figure>`).join("")}</div></section>
  <section class="rang apparait"><p class="kick">Les dossiers de presse CIFRE</p><h2 class="titre">Les symboles tels qu'ils vivent dans les dossiers</h2><p class="sous">Découpés dans les deux dossiers de presse (version menthe et version mauve) : frises, étapes, pastilles numérotées, étiquettes, cartes à pictogramme, titre surligné.</p><div class="presse">${PRESSE.map(([n,l])=>`<figure><img class="prs" data-n="${n}" src="${prsSrc(n)}" alt="" loading="lazy" decoding="async" draggable="false"><figcaption>${l}</figcaption></figure>`).join("")}</div></section>
+ <section class="rang apparait" id="bibliotheque"><p class="kick">La bibliothèque graphique · 12 décembre 2026</p><h2 class="titre">538 éléments, en menthe ou en mauve, clair ou sombre</h2><p class="sous">Pictogrammes figuratifs, pictogrammes d'interface, symboles, formes de fond et stickers : toute la bibliothèque dessinée pour la thèse. Ils suivent la palette et le mode du site.</p>${BIBLI()}</section>
  ${ch.length?rangee("Les documents de la charte",ch.map(carte).join(""),{kick:"À télécharger"}):""}`}
 
 /* ---------- Les routes ---------- */

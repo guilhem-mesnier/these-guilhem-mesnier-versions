@@ -785,3 +785,31 @@ html.fige,html.fige body{overflow:hidden}
 .presse figure{margin:0;display:flex;flex-direction:column;gap:10px;padding:14px;border-radius:20px;background:var(--carte);border:1px solid var(--bord)}
 .presse img{width:100%;height:170px;object-fit:contain;border-radius:12px}
 @media (max-width:640px){.kits{grid-template-columns:repeat(3,1fr)}.kits.grands{grid-template-columns:repeat(2,1fr)}.presse{grid-template-columns:1fr}}
+
+/* Bibliothèque graphique Lovable de la thèse (12 décembre 2026) : couleurs en variables, qui suivent la palette */
+:root{--lv-0E2E28:#0E2E28;--lv-1B4D40:#1B4D40;--lv-2E7967:#2E7967;--lv-6AFFAF:#6AFFAF;--lv-E6FFF1:#E6FFF1;--lv-FFFA66:#FFFA66;--lv-FFFFFF:#FFFFFF}
+[data-pal=mauve]{--lv-0E2E28:#330F4E;--lv-1B4D40:#5B1D95;--lv-2E7967:#8A3FD5;--lv-6AFFAF:#B86EFF;--lv-E6FFF1:#F1E3FF}
+.lv{display:inline-flex;line-height:0}.lv>svg{width:100%;height:100%;display:block;overflow:visible}
+.lv.ic{stroke:none;fill:none;width:22px;height:22px}.nav a .lv.ic,.onglets a .lv.ic{width:22px;height:22px}
+.deroule a .lv.ic{width:26px;height:26px;padding:8px}
+.mots-frise{margin:34px 0 10px}.mots-frise .kick{margin-bottom:14px}
+.mf-piste{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.mf-ruban{display:flex;gap:18px;width:max-content;animation:mots-frise 70s linear infinite}
+.mots-frise:hover .mf-ruban{animation-play-state:paused}
+@keyframes mots-frise{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.mf-ruban{animation:none}}
+.mot{margin:0;display:flex;flex-direction:column;align-items:center;gap:8px;width:132px;padding:14px 8px 12px;border-radius:22px;background:var(--carte);border:1px solid var(--bord)}
+.mot .mot-st{width:96px;height:96px}.mot figcaption{font-size:.8rem;font-weight:650;color:var(--encre);text-align:center}
+.col-picto{display:flex;align-items:center;gap:18px;margin:0 0 22px;padding:16px 20px;border-radius:24px;background:var(--carte);border:1px solid var(--bord)}
+.col-picto .col-lv{width:72px;height:72px;flex:none}.col-picto p{margin:0;color:var(--doux)}
+.bib-fam{margin-top:14px;border-radius:22px;background:var(--carte);border:1px solid var(--bord);overflow:hidden}
+.bib-fam summary{display:flex;align-items:center;gap:12px;padding:14px 18px;cursor:pointer;list-style:none}
+.bib-fam summary::-webkit-details-marker{display:none}
+.bib-fam summary small{margin-left:auto;color:var(--doux)}.bib-fam .bib-ic{width:34px;height:34px}
+.bib{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:10px;padding:4px 16px 18px}
+.bib.petits{grid-template-columns:repeat(auto-fill,minmax(84px,1fr))}.bib.larges{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+.bib figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 6px 10px;border-radius:16px;background:var(--fond)}
+.bib .bib-lv{width:64px;height:64px}.bib.petits .bib-lv{width:44px;height:44px}.bib.larges .bib-lv{width:110px;height:80px}
+.bib figcaption{font-size:.7rem;color:var(--doux);text-align:center;line-height:1.25}
+@media (max-width:640px){.bib{grid-template-columns:repeat(3,1fr)}.mot{width:112px}.mot .mot-st{width:80px;height:80px}}
+.tc-logo .lv.ic{width:66%;height:66%}
