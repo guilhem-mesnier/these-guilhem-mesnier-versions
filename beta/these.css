@@ -813,3 +813,9 @@ html.fige,html.fige body{overflow:hidden}
 .bib figcaption{font-size:.7rem;color:var(--doux);text-align:center;line-height:1.25}
 @media (max-width:640px){.bib{grid-template-columns:repeat(3,1fr)}.mot{width:112px}.mot .mot-st{width:80px;height:80px}}
 .tc-logo .lv.ic{width:66%;height:66%}
+/* Version 8 (17 décembre 2026) : le halo vert ou mauve de la carte active n'est plus coupé en haut et en bas.
+   La piste du carrousel garde assez de place autour de la carte pour l'ombre de 60 px et la lueur. */
+.piste-heros{padding:46px 0 64px}
+#heros{margin-top:0}
+#heros .points{margin-top:-40px}
+@media (max-width:760px){#heros{margin-top:0}.piste-heros{padding:34px 0 52px}#heros .points{margin-top:-30px}}

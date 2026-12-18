@@ -43,7 +43,9 @@ const LV=(k,cls)=>{const s=LIBK()[k];return s?`<span class="lv ${cls||""}" data-
 const ICLV={maison:"i/accueil",collections:"i/collections",documents:"i/documents",agenda:"i/agenda",palette:"i/palette",etoile:"i/favori",
  projet:"p/cadre/these-cifre",horloge:"p/suivi/horloge",livre:"p/lire-et-ecrire/livre-ouvert",livres:"p/lire-et-ecrire/pile-de-livres",toque:"p/cadre/toque",
  groupe:"p/terrain/equipe",boussole:"p/penser/methode",plume:"p/lire-et-ecrire/plume",micro:"p/terrain/micro",bulles:"p/sujet-de-la-these/echange-humain-ia",
- ampoule:"p/penser/idee",dossier:"p/suivi/dossier"};
+ ampoule:"p/penser/idee",dossier:"p/suivi/dossier",
+ document:"p/lire-et-ecrire/fiche-de-lecture",oeil:"p/terrain/entretien",loupe:"p/chercher/bibliotheque-universitaire",personnes:"p/terrain/equipe",
+ engrenage:"p/penser/methode","puce-ia":"p/sujet-de-la-these/ia-puce",brainstorming:"p/penser/brainstorming",citation:"p/lire-et-ecrire/citation",completer:"p/suivi/a-faire"};
 const ico=(n,cls)=>ICLV[n]&&LIBK()[ICLV[n]]?LV(ICLV[n],"ic "+(cls||"")):`<svg class="ic ${cls||""}" viewBox="0 0 24 24" aria-hidden="true">${IC[n]||IC.dossier}</svg>`;
 /* Les mots de la thèse : une frise de stickers sur l'accueil */
 const MOTS=[["sujet-de-la-these/echange-humain-ia","L'échange humain IA"],["sujet-de-la-these/malentendu","Le malentendu"],["sujet-de-la-these/miroir-bulle","Le miroir"],["sujet-de-la-these/etre-compris","Être compris"],["sujet-de-la-these/formuler","Formuler"],["sujet-de-la-these/deleguer","Déléguer"],["sujet-de-la-these/superviser","Superviser"],["sujet-de-la-these/verifier","Vérifier"],["terrain/entretien","L'entretien"],["terrain/observation","L'observation"],["penser/hypothese","L'hypothèse"],["penser/problematique","La problématique"],["lire-et-ecrire/fiche-de-lecture","La fiche de lecture"],["cadre/these-cifre","La thèse CIFRE"],["cadre/ethique-donnees","L'éthique"],["suivi/planning","Le planning"]];
