@@ -121,7 +121,7 @@ function heros(){
  const liste=[...pleines,...DATA.cols.filter(c=>!c.n)];
  return `<div id="heros" aria-roledescription="carrousel" aria-label="Les collections de la thèse"><div class="heros-cadre"><div class="piste-heros">${liste.map((c,i)=>{const d=dernier(c.id),l=actuels.filter(x=>x.c===c.id);
   const t=d&&d.tein?d.tein[0]:"neutre";
-  return `<article class="diap${i?"":" on"}" data-teinte="${t}" aria-label="${e(c.t)}"><span class="art-mur">${l.length?`<span class="am-in">${[...l,...l,...l,...l].slice(0,10).map(x=>`<img src="a/${x.id}.webp" alt="" decoding="async">`).join("")}</span>`:""}</span><span class="art-trame"></span><span class="art-ic">${ico(icc(c.id))}</span><span class="voile-d"></span>${des(ck(c.id)[1],"d-des")}
+  return `<article class="diap${i?"":" on"}" data-teinte="${t}" aria-label="${e(c.t)}"><span class="art-mur">${l.length?`<span class="am-in">${(x=>[...x,...x])(assez(l,20).slice(0,20)).map(x=>`<img src="a/${x.id}.webp" alt="" decoding="async">`).join("")}</span>`:""}</span><span class="art-trame"></span><span class="art-ic">${ico(icc(c.id))}</span><span class="voile-d"></span>${des(ck(c.id)[1],"d-des")}
    <a class="tout" href="#/c/${c.id}" tabindex="-1" aria-hidden="true"></a>
    <div class="contenu"><span class="etiq">${ico(icc(c.id))}Collection ${ord(DATA.cols.indexOf(c)+1)} sur ${ord(DATA.cols.length)}</span><h2>${e(c.t)}</h2><p>${e(c.d)}</p>
     <div class="meta">${c.n?`<span class="badge der">Dernière version</span> ${nb(c.n,"document")} · mis à jour le ${dateFr(d.date)}`:"À venir"}</div>
@@ -232,8 +232,9 @@ function collectionsEtPlaylists(onglet){const pl=onglet==="playlists";
  <section class="rang"><div class="grille-posters">${pl?PL.map(posterPL).join(""):DATA.cols.map(posterCol).join("")}</div></section>
  ${rangee(pl?"Les collections":"Les playlists",pl?DATA.cols.map(posterCol).join(""):PL.map(posterPL).join(""),{kick:"Voir aussi",cls:"posters"})}`}
 
-function murTete(items,ic,etiq,titre,texte,bas,cls){const m=[...items,...items].join("");
- return `<section class="tc-tete apparait ${cls||""}"><div class="mur" aria-hidden="true"><div class="mur-in">${m}</div><div class="mur-in inv">${m}</div></div><div class="tc-voile"></div>
+const assez=(l,n)=>{if(!l.length)return l;let r=[];while(r.length<n)r=r.concat(l);return r};
+function murTete(items,ic,etiq,titre,texte,bas,cls){const b=assez(items,18),m=[...b,...b].join(""),m2=[...b.slice(5),...b.slice(0,5),...b.slice(5),...b.slice(0,5)].join("");
+ return `<section class="tc-tete apparait ${cls||""}"><div class="mur" aria-hidden="true"><div class="mur-in">${m}</div><div class="mur-in inv">${m2}</div><div class="mur-in lent">${m}</div></div><div class="tc-voile"></div>
   <div class="tc-centre">${ic?`<span class="tc-logo">${ic.includes("/")?LV(ic,"ic"):ico(ic)}</span>`:`<span class="tc-pap">${PAP}</span>`}<span class="etiq">${etiq}</span><h1>${titre}</h1>${texte?`<p>${texte}</p>`:""}${bas||""}</div></section>`}
 const couv=d=>`<span class="mur-a"><img src="a/${d.id}.webp" alt="" decoding="async"></span>`;
 function enTete(aff,etiq,titre,texte,chiffres,dessin){return `<div class="tete-col apparait"><div class="tc-affiche">${aff}</div><div class="tc-texte"><span class="etiq">${etiq}</span><h1>${titre}</h1><p>${texte}</p><div class="tc-chiffres">${chiffres}</div></div>${dessin?des(dessin,"tc-des"):""}</div>`}

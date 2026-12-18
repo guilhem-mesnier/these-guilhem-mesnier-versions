@@ -819,3 +819,9 @@ html.fige,html.fige body{overflow:hidden}
 #heros{margin-top:0}
 #heros .points{margin-top:-40px}
 @media (max-width:760px){#heros{margin-top:0}.piste-heros{padding:34px 0 52px}#heros .points{margin-top:-30px}}
+
+/* Version 9 (18 décembre 2026) : plus de trous dans les murs d'affiches qui défilent (images répétées assez, boucle exacte, une rangée de plus) */
+.tc-tete .mur-in.lent{animation-duration:95s}
+.diap .am-in{padding-bottom:14px;animation:monte-mur-v9 70s linear infinite}
+@keyframes monte-mur-v9{to{transform:translateY(-50%)}}
+@media (prefers-reduced-motion:reduce){.diap .am-in,.tc-tete .mur-in{animation:none}}
